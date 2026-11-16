@@ -1,0 +1,36 @@
+Log file created at: 2026/10/31 23:50:16
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1031 23:50:16.956055 63542 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1031 23:50:16.956063 63542 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/monitor.conf not found, use default.
+W1031 23:50:16.956067 63542 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1031 23:50:16.956161 63545 processor.cc:42] processor_tid: 63545
+I1031 23:50:16.956213 63546 processor.cc:42] processor_tid: 63546
+I1031 23:50:16.956269 63547 processor.cc:42] processor_tid: 63547
+I1031 23:50:16.956339 63548 processor.cc:42] processor_tid: 63548
+I1031 23:50:16.956391 63549 processor.cc:42] processor_tid: 63549
+I1031 23:50:16.956475 63550 processor.cc:42] processor_tid: 63550
+I1031 23:50:16.956585 63551 processor.cc:42] processor_tid: 63551
+I1031 23:50:16.956687 63552 processor.cc:42] processor_tid: 63552
+I1031 23:50:16.956765 63553 processor.cc:42] processor_tid: 63553
+I1031 23:50:16.956856 63554 processor.cc:42] processor_tid: 63554
+I1031 23:50:16.956964 63555 processor.cc:42] processor_tid: 63555
+I1031 23:50:16.957041 63556 processor.cc:42] processor_tid: 63556
+I1031 23:50:16.957113 63557 processor.cc:42] processor_tid: 63557
+I1031 23:50:16.957194 63558 processor.cc:42] processor_tid: 63558
+I1031 23:50:16.957311 63559 processor.cc:42] processor_tid: 63559
+I1031 23:50:16.957422 63560 processor.cc:42] processor_tid: 63560
+W1031 23:50:16.957439 63542 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1031 23:50:16.957445 63542 init.cc:116] Register exit handle succ.
+W1031 23:50:16.957548 63542 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1031 23:50:16.957589 63542 environment.h:33] Environment variable [APOLLO_PLUGIN_SEARCH_IN_BAZEL_OUTPUT] not set, fallback to 
+W1031 23:50:16.957597 63542 environment.h:33] Environment variable [APOLLO_PLUGIN_INDEX_PATH] not set, fallback to 
+W1031 23:50:16.957597 63542 environment.h:33] Environment variable [APOLLO_DISTRIBUTION_HOME] not set, fallback to 
+I1031 23:50:16.957599 63542 plugin_manager.cc:177] loading plugins from APOLLO_PLUGIN_INDEX_PATH[]
+W1031 23:50:16.957602 63542 plugin_manager.cc:188] plugin index path[] not exists
+I1031 23:50:16.957639 63542 module_controller.cc:58] mainboard: use dag conf /apollo/modules/monitor/dag/monitor.dag
+I1031 23:50:16.957778 63542 module_controller.cc:67] Start initialize dag: /apollo/modules/monitor/dag/monitor.dag
+W1031 23:50:16.957803 63542 file.cc:446] GetFilePathWithEnv: env APOLLO_LIB_PATH not found.
+E1031 23:50:16.957813 63542 module_controller.cc:81] no module library [modules/monitor/libmonitor.so] found!
+E1031 23:50:16.957818 63542 module_controller.cc:69] Failed to load module: /apollo/modules/monitor/dag/monitor.dag
+E1031 23:50:16.957831 63542 mainboard.cc:66] module start error.

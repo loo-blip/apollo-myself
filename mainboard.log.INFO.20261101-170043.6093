@@ -1,0 +1,32 @@
+Log file created at: 2026/11/01 17:00:43
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 17:00:43.399741  6093 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 17:00:43.399761  6093 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/mainboard_default_6083.conf not found, use default.
+W1101 17:00:43.399766  6093 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:00:43.399866  6096 processor.cc:42] processor_tid: 6096
+I1101 17:00:43.399966  6097 processor.cc:42] processor_tid: 6097
+I1101 17:00:43.400028  6098 processor.cc:42] processor_tid: 6098
+I1101 17:00:43.400074  6099 processor.cc:42] processor_tid: 6099
+I1101 17:00:43.400173  6100 processor.cc:42] processor_tid: 6100
+I1101 17:00:43.400252  6101 processor.cc:42] processor_tid: 6101
+I1101 17:00:43.400339  6102 processor.cc:42] processor_tid: 6102
+I1101 17:00:43.400429  6103 processor.cc:42] processor_tid: 6103
+I1101 17:00:43.400492  6104 processor.cc:42] processor_tid: 6104
+I1101 17:00:43.400681  6105 processor.cc:42] processor_tid: 6105
+I1101 17:00:43.401046  6106 processor.cc:42] processor_tid: 6106
+I1101 17:00:43.401186  6107 processor.cc:42] processor_tid: 6107
+I1101 17:00:43.401249  6108 processor.cc:42] processor_tid: 6108
+I1101 17:00:43.401340  6109 processor.cc:42] processor_tid: 6109
+I1101 17:00:43.401401  6110 processor.cc:42] processor_tid: 6110
+I1101 17:00:43.401473  6111 processor.cc:42] processor_tid: 6111
+W1101 17:00:43.401672  6093 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 17:00:43.401695  6093 init.cc:116] Register exit handle succ.
+W1101 17:00:43.402027  6093 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:00:43.402056  6093 module_controller.cc:58] mainboard: use dag conf /apollo/modules/studio_connector/studio_connector.dag
+I1101 17:00:43.402354  6093 module_controller.cc:67] Start initialize dag: /apollo/modules/studio_connector/studio_connector.dag
+I1101 17:00:43.402539  6093 module_controller.cc:85] mainboard: use module library /opt/apollo/neo/lib/modules/studio_connector/libstudio_connector_component.so
+I1101 17:00:43.402547  6093 class_loader.cc:37] Begin LoadLibrary: /opt/apollo/neo/lib/modules/studio_connector/libstudio_connector_component.so
+I1101 17:00:44.475826  6093 scheduler.cc:55] create croutine: studio_connector_/apollo/dreamview/plugins/studio_connector/dv_request
+I1101 17:00:44.476193  6093 scheduler.cc:55] create croutine: studio_connector
+I1101 17:10:15.971755  6093 mainboard.cc:106] exit mainboard.

@@ -1,0 +1,5 @@
+enable_crosswalk_speed_limit: true
+crosswalk_speed_limit: 2.0
+crosswalk_deceleration: 1.5
+crosswalk_post_buffer: 2.0
+static_obstacle_stop_buffer: 0.9

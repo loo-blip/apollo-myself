@@ -1,0 +1,37 @@
+Log file created at: 2026/11/01 20:12:08
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 20:12:08.977444 10259 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 20:12:08.977461 10259 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/mainboard_default.conf not found, use default.
+W1101 20:12:08.977474 10259 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 20:12:08.977564 10262 processor.cc:42] processor_tid: 10262
+I1101 20:12:08.977632 10263 processor.cc:42] processor_tid: 10263
+I1101 20:12:08.977697 10264 processor.cc:42] processor_tid: 10264
+I1101 20:12:08.977753 10265 processor.cc:42] processor_tid: 10265
+I1101 20:12:08.977867 10266 processor.cc:42] processor_tid: 10266
+I1101 20:12:08.977938 10267 processor.cc:42] processor_tid: 10267
+I1101 20:12:08.978042 10268 processor.cc:42] processor_tid: 10268
+I1101 20:12:08.978161 10269 processor.cc:42] processor_tid: 10269
+I1101 20:12:08.978250 10270 processor.cc:42] processor_tid: 10270
+I1101 20:12:08.978296 10271 processor.cc:42] processor_tid: 10271
+I1101 20:12:08.978358 10272 processor.cc:42] processor_tid: 10272
+I1101 20:12:08.978405 10273 processor.cc:42] processor_tid: 10273
+I1101 20:12:08.978458 10274 processor.cc:42] processor_tid: 10274
+I1101 20:12:08.978569 10275 processor.cc:42] processor_tid: 10275
+I1101 20:12:08.978902 10276 processor.cc:42] processor_tid: 10276
+I1101 20:12:08.978986 10277 processor.cc:42] processor_tid: 10277
+W1101 20:12:08.979013 10259 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 20:12:08.979024 10259 init.cc:116] Register exit handle succ.
+W1101 20:12:08.979182 10259 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 20:12:08.979208 10259 environment.h:33] Environment variable [APOLLO_PLUGIN_SEARCH_IN_BAZEL_OUTPUT] not set, fallback to 
+W1101 20:12:08.979224 10259 environment.h:33] Environment variable [APOLLO_PLUGIN_INDEX_PATH] not set, fallback to 
+W1101 20:12:08.979226 10259 environment.h:33] Environment variable [APOLLO_DISTRIBUTION_HOME] not set, fallback to 
+I1101 20:12:08.979228 10259 plugin_manager.cc:177] loading plugins from APOLLO_PLUGIN_INDEX_PATH[]
+W1101 20:12:08.979231 10259 plugin_manager.cc:188] plugin index path[] not exists
+I1101 20:12:08.979269 10259 module_controller.cc:58] mainboard: use dag conf /apollo/modules/planning/planning_component/dag/planning.dag
+I1101 20:12:08.979753 10259 module_controller.cc:58] mainboard: use dag conf /apollo/modules/external_command/process_component/dag/external_command_process.dag
+I1101 20:12:08.979771 10259 module_controller.cc:67] Start initialize dag: /apollo/modules/planning/planning_component/dag/planning.dag
+W1101 20:12:08.979794 10259 file.cc:446] GetFilePathWithEnv: env APOLLO_LIB_PATH not found.
+E1101 20:12:08.979797 10259 module_controller.cc:81] no module library [modules/planning/planning_component/libplanning_component.so] found!
+E1101 20:12:08.979804 10259 module_controller.cc:69] Failed to load module: /apollo/modules/planning/planning_component/dag/planning.dag
+E1101 20:12:08.979808 10259 mainboard.cc:66] module start error.

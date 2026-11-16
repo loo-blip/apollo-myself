@@ -1,0 +1,8 @@
+Log file created at: 2026/11/01 17:00:44
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1101 17:00:44.318257  6093 class_loader_utility.h:79] registerclass:StudioConnectorComponent,apollo::cyber::ComponentBase,/opt/apollo/neo/lib/modules/studio_connector/libstudio_connector_component.so
+I1101 17:00:44.325611  6093 component_base.h:89] use flag file: /apollo/modules/studio_connector/studio_connector.conf
+I1101 17:00:44.325703  6093 studio_connector_component.cc:34] Studio connector component init
+I1101 17:01:54.418774  6105 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:01:54.421128  6107 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]

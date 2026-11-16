@@ -1,0 +1,28 @@
+Log file created at: 2026/11/01 16:59:54
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 16:59:54.499433  5494 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 16:59:54.499454  5494 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/mainboard_default_5484.conf not found, use default.
+W1101 16:59:54.499460  5494 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 16:59:54.499588  5497 processor.cc:42] processor_tid: 5497
+I1101 16:59:54.499672  5498 processor.cc:42] processor_tid: 5498
+I1101 16:59:54.499771  5499 processor.cc:42] processor_tid: 5499
+I1101 16:59:54.499871  5500 processor.cc:42] processor_tid: 5500
+I1101 16:59:54.499925  5501 processor.cc:42] processor_tid: 5501
+I1101 16:59:54.500005  5502 processor.cc:42] processor_tid: 5502
+I1101 16:59:54.500082  5503 processor.cc:42] processor_tid: 5503
+I1101 16:59:54.500133  5504 processor.cc:42] processor_tid: 5504
+I1101 16:59:54.500197  5505 processor.cc:42] processor_tid: 5505
+I1101 16:59:54.500281  5506 processor.cc:42] processor_tid: 5506
+I1101 16:59:54.500346  5507 processor.cc:42] processor_tid: 5507
+I1101 16:59:54.500419  5508 processor.cc:42] processor_tid: 5508
+I1101 16:59:54.500491  5509 processor.cc:42] processor_tid: 5509
+I1101 16:59:54.500540  5510 processor.cc:42] processor_tid: 5510
+I1101 16:59:54.500612  5511 processor.cc:42] processor_tid: 5511
+I1101 16:59:54.500680  5512 processor.cc:42] processor_tid: 5512
+W1101 16:59:54.500692  5494 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 16:59:54.500699  5494 init.cc:116] Register exit handle succ.
+W1101 16:59:54.500816  5494 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 16:59:54.500829  5494 file.cc:446] GetFilePathWithEnv: env APOLLO_DAG_PATH not found.
+E1101 16:59:54.500833  5494 module_controller.cc:55] no dag conf [modules/studio_connector/studio_connector.dag] found!
+E1101 16:59:54.500841  5494 mainboard.cc:66] module start error.

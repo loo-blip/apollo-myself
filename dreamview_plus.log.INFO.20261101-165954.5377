@@ -1,0 +1,163 @@
+Log file created at: 2026/11/01 16:59:54
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 16:59:54.194715  5377 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 16:59:54.194854  5377 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 16:59:54.195052  5416 processor.cc:42] processor_tid: 5416
+I1101 16:59:54.195055  5377 pin_thread.cc:63] thread 130303797651200 set range affinity
+I1101 16:59:54.195178  5377 pin_thread.cc:63] thread 130303789258496 set range affinity
+I1101 16:59:54.195190  5417 processor.cc:42] processor_tid: 5417
+I1101 16:59:54.195251  5377 pin_thread.cc:63] thread 130303780865792 set range affinity
+I1101 16:59:54.195261  5418 processor.cc:42] processor_tid: 5418
+I1101 16:59:54.195387  5377 pin_thread.cc:63] thread 130303772473088 set range affinity
+I1101 16:59:54.195410  5419 processor.cc:42] processor_tid: 5419
+W1101 16:59:54.195436  5377 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 16:59:54.195446  5377 init.cc:116] Register exit handle succ.
+I1101 16:59:54.369279  5377 scheduler.cc:55] create croutine: image_handler_/apollo/sensor/camera/front_6mm/image
+I1101 16:59:54.371030  5377 scheduler.cc:55] create croutine: image_handler_/apollo/sensor/camera/front_6mm/image/compressed
+I1101 16:59:54.371821  5377 scheduler.cc:55] create croutine: transform_listener_1793523594371219204_/tf
+I1101 16:59:54.372107  5377 scheduler.cc:55] create croutine: transform_listener_1793523594371219204_/tf_static
+I1101 16:59:54.372920  5377 scheduler.cc:55] create croutine: perception_camera_updater_/apollo/localization/pose
+I1101 16:59:54.374274  5377 kv_db.cc:64] Executing SQL: CREATE TABLE IF NOT EXISTS key_value (key VARCHAR(128) PRIMARY KEY NOT NULL, value TEXT);
+I1101 16:59:54.374704  5377 kv_db.cc:64] Executing SQL: SELECT value FROM key_value WHERE key='/apollo/hmi/status:current_mode';
+I1101 16:59:54.375522  5377 hmi_worker.cc:2114] package_meta_info_path: /opt/apollo/neo/share/packages/simulator-plugin/cyberfile.xml
+I1101 16:59:54.375623  5377 kv_db.cc:64] Executing SQL: CREATE TABLE IF NOT EXISTS key_value (key VARCHAR(128) PRIMARY KEY NOT NULL, value TEXT);
+I1101 16:59:54.375702  5377 kv_db.cc:64] Executing SQL: INSERT OR REPLACE INTO key_value (key, value) VALUES ('/apollo/hmi/status:current_mode', 'Pnc');
+I1101 16:59:54.382537  5377 timer.cc:137] start timer [0]
+I1101 16:59:54.383520  5377 scheduler.cc:55] create croutine: PluginManager_/apollo/dreamview/plugins/studio_connector/plugin_response
+I1101 16:59:54.394025  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/planning/command
+I1101 16:59:54.395004  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/canbus/chassis
+I1101 16:59:54.395372  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/sensor/gnss/odometry
+I1101 16:59:54.395679  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/localization/pose
+I1101 16:59:54.396528  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/perception/obstacles
+I1101 16:59:54.397079  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/perception/traffic_light
+I1101 16:59:54.398363  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/prediction
+I1101 16:59:54.400820  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/planning
+I1101 16:59:54.402702  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/control
+I1101 16:59:54.404003  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/navigation
+I1101 16:59:54.404855  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/relative_map
+I1101 16:59:54.405463  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/storytelling
+I1101 16:59:54.405864  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/audio_detection
+I1101 16:59:54.406169  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/audio_event
+I1101 16:59:54.406515  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/drive_event
+I1101 16:59:54.406765  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/monitor
+I1101 16:59:54.407356  5377 scheduler.cc:55] create croutine: simulation_world_/apollo/task_manager
+I1101 16:59:54.418197  5377 scheduler.cc:55] create croutine: point_cloud_/apollo/localization/pose
+I1101 16:59:54.418479  5377 scheduler.cc:55] create croutine: map_updater_/apollo/localization/pose
+I1101 16:59:54.418694  5377 scheduler.cc:55] create croutine: obstacle_updater_/apollo/localization/pose
+W1101 16:59:54.418797  5377 environment.h:33] Environment variable [APOLLO_PLUGIN_SEARCH_IN_BAZEL_OUTPUT] not set, fallback to 
+W1101 16:59:54.418802  5377 environment.h:33] Environment variable [APOLLO_PLUGIN_INDEX_PATH] not set, fallback to 
+W1101 16:59:54.418804  5377 environment.h:33] Environment variable [APOLLO_DISTRIBUTION_HOME] not set, fallback to 
+I1101 16:59:54.418805  5377 plugin_manager.cc:177] loading plugins from APOLLO_PLUGIN_INDEX_PATH[]
+W1101 16:59:54.418807  5377 plugin_manager.cc:188] plugin index path[] not exists
+E1101 16:59:54.418808  5377 dv_plugin_manager.cc:38] pluginmanager index: 0x596a7876ee10
+E1101 16:59:54.418843  5377 dv_plugin_manager.cc:49] There be seems no dreamview_plus plugins, please install plugins.
+I1101 16:59:54.419090  5377 socket_manager.cc:78] data_handler_base_conf_: data_handler_info {
+  key: "apollo.dreamview.CameraUpdate"
+  value {
+    data_name: "camera"
+    msg_type: "apollo.dreamview.CameraUpdate"
+    websocket_info {
+      websocket_name: "camera"
+      websocket_pipe: "/camera"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.Cyber"
+  value {
+    data_name: "cyber"
+    websocket_info {
+      websocket_name: "channelsinfo"
+      websocket_pipe: "/channelsinfo"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.HMIStatus"
+  value {
+    data_name: "hmistatus"
+    msg_type: "apollo.dreamview.HMIStatus"
+    websocket_info {
+      websocket_name: "hmistatus"
+      websocket_pipe: "/hmistatus"
+    }
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.Obstacles"
+  value {
+    data_name: "obstacle"
+    msg_type: "apollo.dreamview.Obstacles"
+    websocket_info {
+      websocket_name: "obstacle"
+      websocket_pipe: "/obstacle"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.PointCloud"
+  value {
+    data_name: "pointcloud"
+    msg_type: "apollo.dreamview.PointCloud"
+    websocket_info {
+      websocket_name: "pointcloud"
+      websocket_pipe: "/pointcloud"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.SimulationWorld"
+  value {
+    data_name: "simworld"
+    msg_type: "apollo.dreamview.SimulationWorld"
+    websocket_info {
+      websocket_name: "simworld"
+      websocket_pipe: "/simworld"
+    }
+  }
+}
+data_handler_info {
+  key: "apollo.hdmap.Map"
+  value {
+    data_name: "map"
+    msg_type: "apollo.hdmap.Map"
+    websocket_info {
+      websocket_name: "map"
+      websocket_pipe: "/map"
+    }
+  }
+}
+I1101 16:59:54.421734  5377 scheduler.cc:55] create croutine: HMI_/apollo/monitor/system_status
+I1101 16:59:54.422590  5377 scheduler.cc:55] create croutine: HMI_/apollo/cyber/record_info
+I1101 16:59:54.423056  5377 scheduler.cc:55] create croutine: HMI_/apollo/localization/pose
+I1101 16:59:54.423360  5377 scheduler.cc:55] create croutine: HMI_/apollo/canbus/chassis
+I1101 16:59:54.423480  5377 scheduler.cc:55] create croutine: /internal/task0
+I1101 16:59:54.423498  5377 scheduler.cc:55] create croutine: /internal/task1
+I1101 16:59:54.423516  5377 scheduler.cc:55] create croutine: /internal/task2
+I1101 16:59:54.423632  5377 scheduler.cc:55] create croutine: /internal/task3
+W1101 16:59:57.066182  5418 hmi_worker.cc:828] System fault. Auto disengage.
+E1101 16:59:57.066206  5418 hmi_worker.cc:320] HMIAction DISENGAGE was triggered!
+E1101 16:59:57.382936  5419 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:02.570032  5418 hmi_worker.cc:533] No Chassis message received!
+E1101 17:00:07.149830  5418 hmi_worker.cc:533] No Chassis message received!
+E1101 17:00:12.692497  5418 hmi_worker.cc:533] No Chassis message received!
+E1101 17:00:12.692644  5418 hmi_worker.cc:538] Failed to change driving mode to COMPLETE_MANUAL
+E1101 17:00:12.694888  5417 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:12.696841  5419 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:12.698832  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:12.700879  5419 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:12.702842  5417 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:14.448956  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:17.448945  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:20.448822  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:00:22.517581  5482 rate.cc:96] Detect forward jumps in time
+E1101 17:00:23.451839  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:26.449862  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:29.449915  5417 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:32.449811  5416 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:35.449818  5417 hmi_worker.cc:1856] Running time error: monitor is not turned on!

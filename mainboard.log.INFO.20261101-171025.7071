@@ -1,0 +1,35 @@
+Log file created at: 2026/11/01 17:10:25
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 17:10:25.172881  7071 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 17:10:25.172895  7071 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/mainboard_default_7061.conf not found, use default.
+W1101 17:10:25.172911  7071 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:10:25.173002  7074 processor.cc:42] processor_tid: 7074
+I1101 17:10:25.173125  7075 processor.cc:42] processor_tid: 7075
+I1101 17:10:25.173185  7076 processor.cc:42] processor_tid: 7076
+I1101 17:10:25.173252  7077 processor.cc:42] processor_tid: 7077
+I1101 17:10:25.173303  7078 processor.cc:42] processor_tid: 7078
+I1101 17:10:25.173362  7079 processor.cc:42] processor_tid: 7079
+I1101 17:10:25.173427  7080 processor.cc:42] processor_tid: 7080
+I1101 17:10:25.173485  7081 processor.cc:42] processor_tid: 7081
+I1101 17:10:25.173538  7082 processor.cc:42] processor_tid: 7082
+I1101 17:10:25.173579  7083 processor.cc:42] processor_tid: 7083
+I1101 17:10:25.173645  7084 processor.cc:42] processor_tid: 7084
+I1101 17:10:25.173702  7085 processor.cc:42] processor_tid: 7085
+I1101 17:10:25.173750  7086 processor.cc:42] processor_tid: 7086
+I1101 17:10:25.173827  7087 processor.cc:42] processor_tid: 7087
+I1101 17:10:25.173906  7088 processor.cc:42] processor_tid: 7088
+I1101 17:10:25.173980  7089 processor.cc:42] processor_tid: 7089
+W1101 17:10:25.173990  7071 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 17:10:25.173995  7071 init.cc:116] Register exit handle succ.
+W1101 17:10:25.174208  7071 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:10:25.174226  7071 module_controller.cc:58] mainboard: use dag conf /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.dag
+I1101 17:10:25.174345  7071 module_controller.cc:67] Start initialize dag: /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.dag
+I1101 17:10:25.174360  7071 module_controller.cc:85] mainboard: use module library /home/q/.apollo/dreamview/plugins/studio_connector/libstudio_connector_component.so
+I1101 17:10:25.174362  7071 class_loader.cc:37] Begin LoadLibrary: /home/q/.apollo/dreamview/plugins/studio_connector/libstudio_connector_component.so
+E1101 17:10:25.180398  7071 class_loader_utility.cc:218] LibraryLoadException: libadapter_config_proto.so: cannot open shared object file: No such file or directory
+E1101 17:10:25.180459  7071 class_loader_utility.cc:234] shared library failed: /home/q/.apollo/dreamview/plugins/studio_connector/libstudio_connector_component.so
+E1101 17:10:25.180475  7071 class_loader_manager.h:78] Invalid class name: StudioConnectorComponent
+E1101 17:10:25.180527  7071 module_controller.cc:69] Failed to load module: /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.dag
+E1101 17:10:25.180537  7071 class_loader_utility.cc:256] Attempt to UnloadLibrary lib, but can't find lib: /home/q/.apollo/dreamview/plugins/studio_connector/libstudio_connector_component.so
+E1101 17:10:25.180540  7071 mainboard.cc:66] module start error.

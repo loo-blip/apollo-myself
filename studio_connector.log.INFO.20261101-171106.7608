@@ -1,0 +1,76 @@
+Log file created at: 2026/11/01 17:11:06
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1101 17:11:06.463172  7608 class_loader_utility.h:79] registerclass:StudioConnectorComponent,apollo::cyber::ComponentBase,/opt/apollo/neo/lib/modules/studio_connector/libstudio_connector_component.so
+I1101 17:11:06.467739  7608 component_base.h:89] use flag file: /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.conf
+I1101 17:11:06.467877  7608 studio_connector_component.cc:34] Studio connector component init
+I1101 17:12:18.125658  7611 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:12:18.128384  7624 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+I1101 17:12:18.128646  7616 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+E1101 17:12:18.133898  7920 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 17:12:18.134454  7622 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 17:12:18.134955  7925 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 17:12:41.885558  7623 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:12:41.887008  7613 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+E1101 17:12:41.887257  7936 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 17:12:41.887291  7621 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:12:41.892969  7614 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 17:12:41.893067  7938 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 17:13:29.797367  7620 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:13:29.800010  7623 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+E1101 17:13:29.800207  7951 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 17:13:29.800252  7614 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:13:29.806193  7626 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 17:13:29.806313  7953 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 17:19:01.484042  7614 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:19:01.485414  7611 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+E1101 17:19:01.485566  8833 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 17:19:01.485685  7613 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:19:01.492175  7622 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 17:19:01.492383  8835 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 17:19:05.202792  7620 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:19:46.153160  7620 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:20:36.436784  7613 studio_connector_component.cc:1117] Start component Proc [GetScenarioSetList]
+I1101 17:20:36.614084  8887 studio_connector_component.cc:114] message: get scenario_set list success
+I1101 17:20:38.069450  7622 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:20:38.425149  7613 studio_connector_component.cc:1117] Start component Proc [GetScenarioSetList]
+I1101 17:20:38.581346  8937 studio_connector_component.cc:114] message: get scenario_set list success
+I1101 17:22:51.313831  7623 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:22:51.934469  7619 studio_connector_component.cc:1117] Start component Proc [GetScenarioSetList]
+I1101 17:22:52.105831  9261 studio_connector_component.cc:114] message: get scenario_set list success
+I1101 17:22:52.376194  7613 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:25:45.034855  7612 studio_connector_component.cc:1117] Start component Proc [DownloadRecord]
+E1101 17:25:59.359781  9312 service.cc:1326] Download complete /home/q/.apollo/resources/records/demo_3.5.record
+E1101 17:25:59.492377  9312 service.cc:791] download record success status:0
+E1101 17:25:59.492465  9312 studio_connector_component.cc:437] Download Record success: demo_3.5.record
+I1101 17:33:07.853289  7614 studio_connector_component.cc:1117] Start component Proc [GetScenarioSetList]
+I1101 17:33:08.112210  9487 studio_connector_component.cc:114] message: get scenario_set list success
+I1101 17:33:08.609735  7624 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:33:09.763532  7615 studio_connector_component.cc:1117] Start component Proc [GetVehicleInfo]
+I1101 17:33:10.733294  7615 studio_connector_component.cc:1117] Start component Proc [GetScenarioSetList]
+I1101 17:33:10.906756  9562 studio_connector_component.cc:114] message: get scenario_set list success
+I1101 17:34:02.969879  7615 studio_connector_component.cc:1117] Start component Proc [GetRecordsList]
+I1101 17:34:29.941996  7611 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:34:29.944998  7615 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+E1101 17:34:29.945327  9623 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 17:34:29.945351  7621 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 17:34:29.957868  7613 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 17:34:29.958261  9625 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 19:58:39.663843  7618 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 19:58:39.674496  7614 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+I1101 19:58:39.674904  7615 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+E1101 19:58:39.675348  9862 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 19:58:39.683089  7622 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 19:58:39.684129  9864 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 20:11:14.980096  7612 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 20:11:14.984520  7622 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+E1101 20:11:14.984788 10133 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 20:11:14.985105  7614 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 20:11:14.991266  7618 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 20:11:14.991508 10135 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list
+I1101 20:12:20.101941  7624 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 20:12:20.105096  7621 studio_connector_component.cc:1117] Start component Proc [GetSubscriberInfo]
+E1101 20:12:20.105412 10361 service.cc:1561] Token not refreshed, no need to refresh product info.
+I1101 20:12:20.106206  7616 studio_connector_component.cc:1117] Start component Proc [CheckCertStatus]
+I1101 20:12:20.111644  7622 studio_connector_component.cc:1117] Start component Proc [GetSubscriberList]
+E1101 20:12:20.111857 10363 utils.cc:799] get url:  https://apollo.baidu.com/api/v1/apollo/subscriber/list

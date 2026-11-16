@@ -1,0 +1,185 @@
+Log file created at: 2026/11/01 16:15:27
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1101 16:15:27.678629   953 hmi_util.cc:96] Loaded HMI config: modes {
+  key: "Default"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/default.pb.txt"
+}
+modes {
+  key: "Perception"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/perception.pb.txt"
+}
+modes {
+  key: "Pnc"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/pnc.pb.txt"
+}
+modes {
+  key: "Vehicle Test"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/vehicle_test.pb.txt"
+}
+maps {
+  key: "Borregas Ave"
+  value: "/apollo/modules/map/data/borregas_ave"
+}
+maps {
+  key: "Demo"
+  value: "/apollo/modules/map/data/demo"
+}
+maps {
+  key: "Sunnyvale"
+  value: "/apollo/modules/map/data/sunnyvale"
+}
+vehicles {
+  key: "Kitti 140"
+  value: "/apollo/modules/calibration/data/kitti_140"
+}
+vehicles {
+  key: "Mkz 121"
+  value: "/apollo/modules/calibration/data/mkz_121"
+}
+vehicles {
+  key: "Mkz Example"
+  value: "/apollo/modules/calibration/data/mkz_example"
+}
+vehicles {
+  key: "Mkz Lgsvl 321"
+  value: "/apollo/modules/calibration/data/mkz_lgsvl_321"
+}
+vehicles {
+  key: "Nuscenes 165"
+  value: "/apollo/modules/calibration/data/nuscenes_165"
+}
+I1101 16:15:27.686251   953 hmi_util.cc:114] Loaded HMI mode: modules {
+  key: "Control"
+  value {
+    start_command: "nohup mainboard -d /apollo/modules/control/control_component/dag/control.dag &"
+    stop_command: "pkill -f \"/apollo/modules/control/control_component/dag/control.dag\""
+    process_monitor_config {
+      command_keywords: "mainboard"
+      command_keywords: "/apollo/modules/control/control_component/dag/control.dag"
+    }
+    required_for_safety: true
+  }
+}
+modules {
+  key: "Planning"
+  value {
+    start_command: "nohup mainboard -d /apollo/modules/planning/planning_component/dag/planning.dag -d /apollo/modules/external_command/process_component/dag/external_command_process.dag &"
+    stop_command: "pkill -f \"/apollo/modules/planning/planning_component/dag/planning.dag\""
+    process_monitor_config {
+      command_keywords: "mainboard"
+      command_keywords: "/apollo/modules/planning/planning_component/dag/planning.dag"
+    }
+    required_for_safety: true
+  }
+}
+modules {
+  key: "Prediction"
+  value {
+    start_command: "nohup mainboard -d /apollo/modules/prediction/dag/prediction.dag &"
+    stop_command: "pkill -f \"/apollo/modules/prediction/dag/prediction.dag\""
+    process_monitor_config {
+      command_keywords: "mainboard"
+      command_keywords: "/apollo/modules/prediction/dag/prediction.dag"
+    }
+    required_for_safety: true
+  }
+}
+operations: Record
+operations: Sim_Control
+default_operation: Record
+global_components {
+  key: "DataRecorder"
+  value {
+    process {
+      command_keywords: "cyber_recorder record"
+    }
+    resource {
+      disk_spaces {
+        path: "/apollo/data"
+        insufficient_space_warning: 8
+        insufficient_space_error: 2
+      }
+      disk_spaces {
+        path: "/apollo/data/bag"
+        insufficient_space_warning: 128
+        insufficient_space_error: 32
+      }
+    }
+  }
+}
+global_components {
+  key: "RTKPlayer"
+  value {
+    process {
+      command_keywords: "record_play/rtk_player"
+    }
+  }
+}
+global_components {
+  key: "RTKRecorder"
+  value {
+    process {
+      command_keywords: "record_play/rtk_recorder"
+    }
+  }
+}
+global_components {
+  key: "Terminal"
+  value {
+    process {
+      command_keywords: "/apollo/modules/dreamview_plus/backend/third_party_lib/cyber_shell"
+    }
+  }
+}
+E1101 16:15:27.692014   953 plugin_manager.cc:219] Cannot open directory /.apollo/dreamview/plugins/
+I1101 16:15:50.688299  1005 websocket_handler.cc:32] websocket: Accepted connection. Total connections: 1
+I1101 16:15:50.709915  1006 websocket_handler.cc:32] Plugin: Accepted connection. Total connections: 1
+E1101 16:15:50.724031  1006 plugin_manager.cc:257] Failed to register this plugin, cann't check!
+E1101 16:15:50.764948  1006 plugin_manager.cc:257] Failed to register this plugin, cann't check!
+E1101 16:15:50.764981  1006 plugin_manager.cc:257] Failed to register this plugin, cann't check!
+I1101 16:15:50.844626  1001 websocket_handler.cc:32] HMI: Accepted connection. Total connections: 1
+I1101 16:15:52.154124  1010 websocket_handler.cc:32] SimWorld: Accepted connection. Total connections: 1
+I1101 16:15:52.171672  1011 websocket_handler.cc:32] Map: Accepted connection. Total connections: 1
+E1101 16:15:55.488155  1005 map_service.cc:405] Failed to get nearest lane!
+E1101 16:15:55.488253  1005 map_service.cc:405] Failed to get nearest lane!
+W1101 16:15:56.262229  1005 websocket_handler.cc:62] websocket: Failed to send clase frame. Reason
+W1101 16:15:56.262245  1005 websocket_handler.cc:68] Bytes to send: expected 2, actual: 2
+I1101 16:15:56.262247  1005 websocket_handler.cc:71] websocket: Connection closed. Total connections: 0
+W1101 16:15:56.263010  1006 websocket_handler.cc:62] Plugin: Failed to send clase frame. Reason
+W1101 16:15:56.263023  1006 websocket_handler.cc:68] Bytes to send: expected 2, actual: 2
+I1101 16:15:56.263032  1006 websocket_handler.cc:71] Plugin: Connection closed. Total connections: 0
+W1101 16:15:56.263152  1011 websocket_handler.cc:62] Map: Failed to send clase frame. Reason
+W1101 16:15:56.263159  1011 websocket_handler.cc:68] Bytes to send: expected 2, actual: 2
+I1101 16:15:56.263160  1011 websocket_handler.cc:71] Map: Connection closed. Total connections: 0
+W1101 16:15:56.263316  1001 websocket_handler.cc:62] HMI: Failed to send clase frame. Reason
+W1101 16:15:56.263324  1001 websocket_handler.cc:68] Bytes to send: expected 2, actual: 2
+I1101 16:15:56.263325  1001 websocket_handler.cc:71] HMI: Connection closed. Total connections: 0
+W1101 16:15:56.263526  1010 websocket_handler.cc:62] SimWorld: Failed to send clase frame. Reason
+W1101 16:15:56.263532  1010 websocket_handler.cc:68] Bytes to send: expected 2, actual: 2
+I1101 16:15:56.263533  1010 websocket_handler.cc:71] SimWorld: Connection closed. Total connections: 0
+I1101 16:15:58.829262  1004 websocket_handler.cc:32] websocket: Accepted connection. Total connections: 1
+I1101 16:15:58.851006  1005 websocket_handler.cc:32] Plugin: Accepted connection. Total connections: 1
+E1101 16:15:58.864686  1005 plugin_manager.cc:257] Failed to register this plugin, cann't check!
+E1101 16:15:58.904989  1005 plugin_manager.cc:257] Failed to register this plugin, cann't check!
+E1101 16:15:58.905023  1005 plugin_manager.cc:257] Failed to register this plugin, cann't check!
+I1101 16:15:58.981346  1006 websocket_handler.cc:32] HMI: Accepted connection. Total connections: 1
+I1101 16:16:00.214890  1003 websocket_handler.cc:32] SimWorld: Accepted connection. Total connections: 1
+I1101 16:16:00.242029  1007 websocket_handler.cc:32] Map: Accepted connection. Total connections: 1
+W1101 16:32:38.860740   997 websocket_handler.cc:172] HMI: Failed to send data via websocket connection. Reason
+W1101 16:32:38.860754   997 websocket_handler.cc:176] Send error: No such file or directory
+W1101 16:32:38.901482  1003 websocket_handler.cc:62] SimWorld: Failed to send clase frame. Reason
+W1101 16:32:38.901490  1003 websocket_handler.cc:66] Send error: No such file or directory
+I1101 16:32:38.901497  1003 websocket_handler.cc:71] SimWorld: Connection closed. Total connections: 0
+W1101 16:32:38.901621  1006 websocket_handler.cc:62] HMI: Failed to send clase frame. Reason
+W1101 16:32:38.901623  1004 websocket_handler.cc:62] websocket: Failed to send clase frame. Reason
+W1101 16:32:38.901631  1004 websocket_handler.cc:66] Send error: Success
+W1101 16:32:38.901625  1006 websocket_handler.cc:66] Send error: No such file or directory
+I1101 16:32:38.901640  1006 websocket_handler.cc:71] HMI: Connection closed. Total connections: 0
+I1101 16:32:38.901634  1004 websocket_handler.cc:71] websocket: Connection closed. Total connections: 0
+W1101 16:32:38.901680  1007 websocket_handler.cc:62] Map: Failed to send clase frame. Reason
+W1101 16:32:38.901688  1007 websocket_handler.cc:66] Send error: No such file or directory
+I1101 16:32:38.901691  1007 websocket_handler.cc:71] Map: Connection closed. Total connections: 0
+W1101 16:32:38.901695  1005 websocket_handler.cc:62] Plugin: Failed to send clase frame. Reason
+W1101 16:32:38.901705  1005 websocket_handler.cc:66] Send error: No such file or directory
+I1101 16:32:38.901713  1005 websocket_handler.cc:71] Plugin: Connection closed. Total connections: 0

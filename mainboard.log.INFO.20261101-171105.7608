@@ -1,0 +1,32 @@
+Log file created at: 2026/11/01 17:11:05
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 17:11:05.792699  7608 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 17:11:05.792719  7608 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/mainboard_default_7598.conf not found, use default.
+W1101 17:11:05.792723  7608 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:11:05.792847  7611 processor.cc:42] processor_tid: 7611
+I1101 17:11:05.793020  7612 processor.cc:42] processor_tid: 7612
+I1101 17:11:05.793143  7613 processor.cc:42] processor_tid: 7613
+I1101 17:11:05.793228  7614 processor.cc:42] processor_tid: 7614
+I1101 17:11:05.793288  7615 processor.cc:42] processor_tid: 7615
+I1101 17:11:05.793452  7616 processor.cc:42] processor_tid: 7616
+I1101 17:11:05.793567  7617 processor.cc:42] processor_tid: 7617
+I1101 17:11:05.793651  7618 processor.cc:42] processor_tid: 7618
+I1101 17:11:05.793720  7619 processor.cc:42] processor_tid: 7619
+I1101 17:11:05.793768  7620 processor.cc:42] processor_tid: 7620
+I1101 17:11:05.793830  7621 processor.cc:42] processor_tid: 7621
+I1101 17:11:05.793891  7622 processor.cc:42] processor_tid: 7622
+I1101 17:11:05.793938  7623 processor.cc:42] processor_tid: 7623
+I1101 17:11:05.793980  7624 processor.cc:42] processor_tid: 7624
+I1101 17:11:05.794029  7625 processor.cc:42] processor_tid: 7625
+I1101 17:11:05.794077  7626 processor.cc:42] processor_tid: 7626
+W1101 17:11:05.794087  7608 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 17:11:05.794155  7608 init.cc:116] Register exit handle succ.
+W1101 17:11:05.794246  7608 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:11:05.794260  7608 module_controller.cc:58] mainboard: use dag conf /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.dag
+I1101 17:11:05.794363  7608 module_controller.cc:67] Start initialize dag: /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.dag
+I1101 17:11:05.794377  7608 module_controller.cc:85] mainboard: use module library /opt/apollo/neo/lib/modules/studio_connector/libstudio_connector_component.so
+I1101 17:11:05.794381  7608 class_loader.cc:37] Begin LoadLibrary: /opt/apollo/neo/lib/modules/studio_connector/libstudio_connector_component.so
+I1101 17:11:06.569700  7608 scheduler.cc:55] create croutine: studio_connector_/apollo/dreamview/plugins/studio_connector/dv_request
+I1101 17:11:06.569888  7608 scheduler.cc:55] create croutine: studio_connector
+I1101 20:14:02.133698  7608 mainboard.cc:106] exit mainboard.

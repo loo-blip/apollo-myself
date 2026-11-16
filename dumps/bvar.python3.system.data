@@ -1,0 +1,33 @@
+python3_kernel_version : "Linux in-dev-docker 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+"
+python3_process_cmdline : "/usr/bin/python3
+/opt/apollo/neo/bin/cyber_node.runfiles/apollo-park-generic/cyber/tools/cyber_node/cyber_node.py
+list
+"
+python3_process_context_switches_involuntary_second : 0
+python3_process_context_switches_voluntary_second : 0
+python3_process_cpu_usage : 0
+python3_process_cpu_usage_system : 0
+python3_process_cpu_usage_user : 0
+python3_process_disk_read_bytes_second : 0
+python3_process_disk_write_bytes_second : 0
+python3_process_faults_major : 8
+python3_process_faults_minor_second : 0
+python3_process_fd_count : 14
+python3_process_inblocks_second : 0
+python3_process_io_read_bytes_second : 0
+python3_process_io_read_second : 0
+python3_process_io_write_bytes_second : 0
+python3_process_io_write_second : 0
+python3_process_memory_data_and_stack : 227774464
+python3_process_memory_resident : 44511232
+python3_process_memory_shared : 31444992
+python3_process_memory_text : 3883008
+python3_process_memory_virtual : 2047184896
+python3_process_nice : 0
+python3_process_outblocks_second : 0
+python3_process_priority : 20
+python3_process_thread_count : 2
+python3_process_uptime : 0.006532
+python3_process_username : "unknown (No such device or address)"
+python3_process_work_dir : "/apollo_workspace"

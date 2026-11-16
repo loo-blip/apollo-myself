@@ -1,0 +1,27 @@
+Log file created at: 2026/11/01 17:11:29
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1101 17:11:29.719296  7782 global_data.cc:153] host ip: 10.255.255.254
+W1101 17:11:29.719305  7782 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 17:11:29.719440  7782 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 17:11:29.719448  7782 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/python3.6_7782.conf not found, use default.
+W1101 17:11:29.719456  7782 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:11:29.719643  7790 processor.cc:42] processor_tid: 7790
+I1101 17:11:29.719719  7791 processor.cc:42] processor_tid: 7791
+I1101 17:11:29.719821  7792 processor.cc:42] processor_tid: 7792
+I1101 17:11:29.719856  7793 processor.cc:42] processor_tid: 7793
+I1101 17:11:29.719959  7794 processor.cc:42] processor_tid: 7794
+I1101 17:11:29.720055  7795 processor.cc:42] processor_tid: 7795
+I1101 17:11:29.720124  7796 processor.cc:42] processor_tid: 7796
+I1101 17:11:29.720209  7797 processor.cc:42] processor_tid: 7797
+I1101 17:11:29.720283  7798 processor.cc:42] processor_tid: 7798
+I1101 17:11:29.720368  7799 processor.cc:42] processor_tid: 7799
+I1101 17:11:29.720383  7800 processor.cc:42] processor_tid: 7800
+I1101 17:11:29.720439  7801 processor.cc:42] processor_tid: 7801
+I1101 17:11:29.720482  7802 processor.cc:42] processor_tid: 7802
+I1101 17:11:29.720520  7803 processor.cc:42] processor_tid: 7803
+I1101 17:11:29.720566  7804 processor.cc:42] processor_tid: 7804
+W1101 17:11:29.720606  7782 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 17:11:29.720610  7805 processor.cc:42] processor_tid: 7805
+I1101 17:11:29.720615  7782 init.cc:116] Register exit handle succ.
+I1101 17:11:29.720660  7782 py_cyber.h:58] cyber init succ.

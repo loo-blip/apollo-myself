@@ -1,0 +1,39 @@
+mainboard_kernel_version : "Linux in-dev-docker 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+"
+mainboard_process_cmdline : "mainboard
+-d
+/apollo/modules/external_command/process_component/dag/external_command_process.dag
+-d
+/apollo/modules/planning/planning_component/dag/planning.dag
+-p
+planning
+-s
+CYBER_DEFAULT
+"
+mainboard_process_context_switches_involuntary_second : 0
+mainboard_process_context_switches_voluntary_second : 0
+mainboard_process_cpu_usage : 0.000
+mainboard_process_cpu_usage_system : 0.000
+mainboard_process_cpu_usage_user : 0.000
+mainboard_process_disk_read_bytes_second : 0
+mainboard_process_disk_write_bytes_second : 0
+mainboard_process_faults_major : 0
+mainboard_process_faults_minor_second : 0
+mainboard_process_fd_count : 3
+mainboard_process_inblocks_second : 0
+mainboard_process_io_read_bytes_second : 0
+mainboard_process_io_read_second : 0
+mainboard_process_io_write_bytes_second : 0
+mainboard_process_io_write_second : 0
+mainboard_process_memory_data_and_stack : 76722176
+mainboard_process_memory_resident : 33792000
+mainboard_process_memory_shared : 24793088
+mainboard_process_memory_text : 606208
+mainboard_process_memory_virtual : 267603968
+mainboard_process_nice : 0
+mainboard_process_outblocks_second : 0
+mainboard_process_priority : 20
+mainboard_process_thread_count : 2
+mainboard_process_uptime : 0.009354
+mainboard_process_username : "unknown (No such device or address)"
+mainboard_process_work_dir : "/apollo_workspace/modules/planning/scenarios/lane_follow/conf/lane_follow_stage"

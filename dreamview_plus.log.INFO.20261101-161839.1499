@@ -1,0 +1,15 @@
+Log file created at: 2026/11/01 16:18:39
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 16:18:39.425896  1499 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 16:18:39.426206  1499 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 16:18:39.426373  1499 pin_thread.cc:63] thread 140614416099072 set range affinity
+I1101 16:18:39.426383  1538 processor.cc:42] processor_tid: 1538
+I1101 16:18:39.426440  1499 pin_thread.cc:63] thread 140614407706368 set range affinity
+I1101 16:18:39.426450  1539 processor.cc:42] processor_tid: 1539
+I1101 16:18:39.426630  1499 pin_thread.cc:63] thread 140614399313664 set range affinity
+I1101 16:18:39.426640  1540 processor.cc:42] processor_tid: 1540
+I1101 16:18:39.426714  1499 pin_thread.cc:63] thread 140614390920960 set range affinity
+I1101 16:18:39.426723  1541 processor.cc:42] processor_tid: 1541
+W1101 16:18:39.426738  1499 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 16:18:39.426741  1499 init.cc:116] Register exit handle succ.

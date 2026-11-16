@@ -1,0 +1,30 @@
+Log file created at: 2026/11/15 23:31:49
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1115 23:31:49.274072 21501 global_data.cc:153] host ip: 10.255.255.254
+W1115 23:31:49.274083 21501 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1115 23:31:49.274271 21501 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1115 23:31:49.274282 21501 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/python3.6_21501.conf not found, use default.
+W1115 23:31:49.274291 21501 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1115 23:31:49.274456 21513 processor.cc:42] processor_tid: 21513
+I1115 23:31:49.274500 21514 processor.cc:42] processor_tid: 21514
+I1115 23:31:49.274569 21515 processor.cc:42] processor_tid: 21515
+I1115 23:31:49.274622 21516 processor.cc:42] processor_tid: 21516
+I1115 23:31:49.274706 21517 processor.cc:42] processor_tid: 21517
+I1115 23:31:49.274765 21518 processor.cc:42] processor_tid: 21518
+I1115 23:31:49.274886 21519 processor.cc:42] processor_tid: 21519
+I1115 23:31:49.274914 21520 processor.cc:42] processor_tid: 21520
+I1115 23:31:49.274989 21521 processor.cc:42] processor_tid: 21521
+I1115 23:31:49.275041 21522 processor.cc:42] processor_tid: 21522
+I1115 23:31:49.275096 21523 processor.cc:42] processor_tid: 21523
+I1115 23:31:49.275146 21524 processor.cc:42] processor_tid: 21524
+I1115 23:31:49.275202 21525 processor.cc:42] processor_tid: 21525
+I1115 23:31:49.275286 21526 processor.cc:42] processor_tid: 21526
+I1115 23:31:49.275358 21527 processor.cc:42] processor_tid: 21527
+W1115 23:31:49.275404 21501 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1115 23:31:49.275405 21528 processor.cc:42] processor_tid: 21528
+I1115 23:31:49.275414 21501 init.cc:116] Register exit handle succ.
+I1115 23:31:49.275468 21501 py_cyber.h:58] cyber init succ.
+I1115 23:31:49.284879 21501 scheduler.cc:55] create croutine: listener_node_echo_/apollo/perception/traffic_light
+I1115 23:31:49.285210 21501 py_cyber.cc:250] reader regist fun
+E1115 23:31:49.507221 21537 node_manager.cc:101] this process will be terminated due to duplicated node[listener_node_echo], please ensure that each node has a unique name.

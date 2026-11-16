@@ -1,0 +1,11 @@
+python3_bvar_dump_interval : 10
+python3_cpu_usage_count : 1
+python3_gcc_version : "7.5.0"
+python3_mem_resident_usage_count : 0
+python3_pgrp : 1298
+python3_pid : 1306
+python3_ppid : 1298
+python3_system_core_count : 8
+python3_system_loadavg_15m : 0
+python3_system_loadavg_1m : 0.07
+python3_system_loadavg_5m : 0.02

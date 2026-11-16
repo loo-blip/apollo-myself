@@ -1,0 +1,4 @@
+Log file created at: 2026/11/01 16:18:40
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 16:18:40.437354  1543 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 

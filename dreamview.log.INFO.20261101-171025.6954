@@ -1,0 +1,136 @@
+Log file created at: 2026/11/01 17:10:25
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1101 17:10:25.062609  6954 hmi_util.cc:96] Loaded HMI config: modes {
+  key: "Default"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/default.pb.txt"
+}
+modes {
+  key: "Perception"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/perception.pb.txt"
+}
+modes {
+  key: "Pnc"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/pnc.pb.txt"
+}
+modes {
+  key: "Vehicle Test"
+  value: "/apollo/modules/dreamview_plus/conf/hmi_modes/vehicle_test.pb.txt"
+}
+maps {
+  key: "Borregas Ave"
+  value: "/apollo/modules/map/data/borregas_ave"
+}
+maps {
+  key: "Demo"
+  value: "/apollo/modules/map/data/demo"
+}
+maps {
+  key: "Sunnyvale"
+  value: "/apollo/modules/map/data/sunnyvale"
+}
+vehicles {
+  key: "Kitti 140"
+  value: "/apollo/modules/calibration/data/kitti_140"
+}
+vehicles {
+  key: "Mkz 121"
+  value: "/apollo/modules/calibration/data/mkz_121"
+}
+vehicles {
+  key: "Mkz Example"
+  value: "/apollo/modules/calibration/data/mkz_example"
+}
+vehicles {
+  key: "Mkz Lgsvl 321"
+  value: "/apollo/modules/calibration/data/mkz_lgsvl_321"
+}
+vehicles {
+  key: "Nuscenes 165"
+  value: "/apollo/modules/calibration/data/nuscenes_165"
+}
+I1101 17:10:25.066912  6954 hmi_util.cc:114] Loaded HMI mode: modules {
+  key: "Control"
+  value {
+    start_command: "nohup mainboard -d /apollo/modules/control/control_component/dag/control.dag &"
+    stop_command: "pkill -f \"/apollo/modules/control/control_component/dag/control.dag\""
+    process_monitor_config {
+      command_keywords: "mainboard"
+      command_keywords: "/apollo/modules/control/control_component/dag/control.dag"
+    }
+    required_for_safety: true
+  }
+}
+modules {
+  key: "Planning"
+  value {
+    start_command: "nohup mainboard -d /apollo/modules/planning/planning_component/dag/planning.dag -d /apollo/modules/external_command/process_component/dag/external_command_process.dag &"
+    stop_command: "pkill -f \"/apollo/modules/planning/planning_component/dag/planning.dag\""
+    process_monitor_config {
+      command_keywords: "mainboard"
+      command_keywords: "/apollo/modules/planning/planning_component/dag/planning.dag"
+    }
+    required_for_safety: true
+  }
+}
+modules {
+  key: "Prediction"
+  value {
+    start_command: "nohup mainboard -d /apollo/modules/prediction/dag/prediction.dag &"
+    stop_command: "pkill -f \"/apollo/modules/prediction/dag/prediction.dag\""
+    process_monitor_config {
+      command_keywords: "mainboard"
+      command_keywords: "/apollo/modules/prediction/dag/prediction.dag"
+    }
+    required_for_safety: true
+  }
+}
+operations: Record
+operations: Sim_Control
+default_operation: Record
+global_components {
+  key: "DataRecorder"
+  value {
+    process {
+      command_keywords: "cyber_recorder record"
+    }
+    resource {
+      disk_spaces {
+        path: "/apollo/data"
+        insufficient_space_warning: 8
+        insufficient_space_error: 2
+      }
+      disk_spaces {
+        path: "/apollo/data/bag"
+        insufficient_space_warning: 128
+        insufficient_space_error: 32
+      }
+    }
+  }
+}
+global_components {
+  key: "RTKPlayer"
+  value {
+    process {
+      command_keywords: "record_play/rtk_player"
+    }
+  }
+}
+global_components {
+  key: "RTKRecorder"
+  value {
+    process {
+      command_keywords: "record_play/rtk_recorder"
+    }
+  }
+}
+global_components {
+  key: "Terminal"
+  value {
+    process {
+      command_keywords: "/apollo/modules/dreamview_plus/backend/third_party_lib/cyber_shell"
+    }
+  }
+}
+E1101 17:10:25.072806  6954 plugin_manager.cc:239] Cannot find plugin:sim_obstacle plugin config file, jump it!
+I1101 17:10:25.079878  6954 plugin_manager.cc:202] SUCCESS to launch plugin: studio_connector

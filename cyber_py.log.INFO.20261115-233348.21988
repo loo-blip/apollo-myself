@@ -1,0 +1,29 @@
+Log file created at: 2026/11/15 23:33:48
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1115 23:33:48.856412 21988 global_data.cc:153] host ip: 10.255.255.254
+W1115 23:33:48.856423 21988 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1115 23:33:48.856571 21988 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1115 23:33:48.856580 21988 scheduler_factory.cc:63] Scheduler conf named /apollo/cyber/conf/python3.6_21988.conf not found, use default.
+W1115 23:33:48.856590 21988 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1115 23:33:48.856714 21996 processor.cc:42] processor_tid: 21996
+I1115 23:33:48.856784 21997 processor.cc:42] processor_tid: 21997
+I1115 23:33:48.856828 21998 processor.cc:42] processor_tid: 21998
+I1115 23:33:48.856956 21999 processor.cc:42] processor_tid: 21999
+I1115 23:33:48.856997 22000 processor.cc:42] processor_tid: 22000
+I1115 23:33:48.857055 22001 processor.cc:42] processor_tid: 22001
+I1115 23:33:48.857139 22002 processor.cc:42] processor_tid: 22002
+I1115 23:33:48.857204 22003 processor.cc:42] processor_tid: 22003
+I1115 23:33:48.857259 22004 processor.cc:42] processor_tid: 22004
+I1115 23:33:48.857311 22005 processor.cc:42] processor_tid: 22005
+I1115 23:33:48.857424 22006 processor.cc:42] processor_tid: 22006
+I1115 23:33:48.857486 22007 processor.cc:42] processor_tid: 22007
+I1115 23:33:48.857550 22008 processor.cc:42] processor_tid: 22008
+I1115 23:33:48.857589 22009 processor.cc:42] processor_tid: 22009
+I1115 23:33:48.857654 22010 processor.cc:42] processor_tid: 22010
+W1115 23:33:48.857676 21988 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1115 23:33:48.857682 22011 processor.cc:42] processor_tid: 22011
+I1115 23:33:48.857683 21988 init.cc:116] Register exit handle succ.
+I1115 23:33:48.857735 21988 py_cyber.h:58] cyber init succ.
+I1115 23:33:48.869001 21988 scheduler.cc:55] create croutine: listener_node_echo_/apollo/perception/traffic_light
+I1115 23:33:48.869285 21988 py_cyber.cc:250] reader regist fun

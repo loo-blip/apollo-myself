@@ -1,0 +1,1595 @@
+Log file created at: 2026/11/01 17:00:43
+Running on machine: in-dev-docker
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1101 17:00:43.107856  5976 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+W1101 17:00:43.107990  5976 environment.h:33] Environment variable [CYBER_PATH] not set, fallback to 
+I1101 17:00:43.108150  5976 pin_thread.cc:63] thread 129540283328256 set range affinity
+I1101 17:00:43.108151  6015 processor.cc:42] processor_tid: 6015
+I1101 17:00:43.108234  5976 pin_thread.cc:63] thread 129540274935552 set range affinity
+I1101 17:00:43.108268  6016 processor.cc:42] processor_tid: 6016
+I1101 17:00:43.108523  5976 pin_thread.cc:63] thread 129540266542848 set range affinity
+I1101 17:00:43.108536  6017 processor.cc:42] processor_tid: 6017
+I1101 17:00:43.108608  5976 pin_thread.cc:63] thread 129540258150144 set range affinity
+I1101 17:00:43.108719  6018 processor.cc:42] processor_tid: 6018
+W1101 17:00:43.108732  5976 environment.h:33] Environment variable [sysmo_start] not set, fallback to 
+I1101 17:00:43.108736  5976 init.cc:116] Register exit handle succ.
+I1101 17:00:43.267169  5976 scheduler.cc:55] create croutine: image_handler_/apollo/sensor/camera/front_6mm/image
+I1101 17:00:43.269387  5976 scheduler.cc:55] create croutine: image_handler_/apollo/sensor/camera/front_6mm/image/compressed
+I1101 17:00:43.270351  5976 scheduler.cc:55] create croutine: transform_listener_1793523643269667577_/tf
+I1101 17:00:43.270605  5976 scheduler.cc:55] create croutine: transform_listener_1793523643269667577_/tf_static
+I1101 17:00:43.271401  5976 scheduler.cc:55] create croutine: perception_camera_updater_/apollo/localization/pose
+I1101 17:00:43.272972  5976 kv_db.cc:64] Executing SQL: CREATE TABLE IF NOT EXISTS key_value (key VARCHAR(128) PRIMARY KEY NOT NULL, value TEXT);
+I1101 17:00:43.273299  5976 kv_db.cc:64] Executing SQL: SELECT value FROM key_value WHERE key='/apollo/hmi/status:current_mode';
+I1101 17:00:43.274902  5976 hmi_worker.cc:2114] package_meta_info_path: /opt/apollo/neo/share/packages/simulator-plugin/cyberfile.xml
+I1101 17:00:43.275018  5976 kv_db.cc:64] Executing SQL: CREATE TABLE IF NOT EXISTS key_value (key VARCHAR(128) PRIMARY KEY NOT NULL, value TEXT);
+I1101 17:00:43.275166  5976 kv_db.cc:64] Executing SQL: INSERT OR REPLACE INTO key_value (key, value) VALUES ('/apollo/hmi/status:current_mode', 'Pnc');
+I1101 17:00:43.283847  5976 timer.cc:137] start timer [0]
+I1101 17:00:43.284447  5976 scheduler.cc:55] create croutine: PluginManager_/apollo/dreamview/plugins/studio_connector/plugin_response
+W1101 17:00:43.289903  6081 rate.cc:96] Detect forward jumps in time
+I1101 17:00:43.296669  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/planning/command
+I1101 17:00:43.297533  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/canbus/chassis
+I1101 17:00:43.297979  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/sensor/gnss/odometry
+I1101 17:00:43.298496  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/localization/pose
+I1101 17:00:43.299366  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/perception/obstacles
+I1101 17:00:43.299942  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/perception/traffic_light
+I1101 17:00:43.301017  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/prediction
+I1101 17:00:43.304183  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/planning
+I1101 17:00:43.306653  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/control
+I1101 17:00:43.307337  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/navigation
+I1101 17:00:43.308354  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/relative_map
+I1101 17:00:43.309180  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/storytelling
+I1101 17:00:43.309557  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/audio_detection
+I1101 17:00:43.309940  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/audio_event
+I1101 17:00:43.310277  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/drive_event
+I1101 17:00:43.310667  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/monitor
+I1101 17:00:43.311260  5976 scheduler.cc:55] create croutine: simulation_world_/apollo/task_manager
+I1101 17:00:43.322590  5976 scheduler.cc:55] create croutine: point_cloud_/apollo/localization/pose
+I1101 17:00:43.322988  5976 scheduler.cc:55] create croutine: map_updater_/apollo/localization/pose
+I1101 17:00:43.323242  5976 scheduler.cc:55] create croutine: obstacle_updater_/apollo/localization/pose
+W1101 17:00:43.323436  5976 environment.h:33] Environment variable [APOLLO_PLUGIN_SEARCH_IN_BAZEL_OUTPUT] not set, fallback to 
+W1101 17:00:43.323442  5976 environment.h:33] Environment variable [APOLLO_PLUGIN_INDEX_PATH] not set, fallback to 
+W1101 17:00:43.323444  5976 environment.h:33] Environment variable [APOLLO_DISTRIBUTION_HOME] not set, fallback to 
+I1101 17:00:43.323446  5976 plugin_manager.cc:177] loading plugins from APOLLO_PLUGIN_INDEX_PATH[]
+W1101 17:00:43.323450  5976 plugin_manager.cc:188] plugin index path[] not exists
+E1101 17:00:43.323451  5976 dv_plugin_manager.cc:38] pluginmanager index: 0x6513e6c2ae10
+E1101 17:00:43.323510  5976 dv_plugin_manager.cc:49] There be seems no dreamview_plus plugins, please install plugins.
+I1101 17:00:43.323823  5976 socket_manager.cc:78] data_handler_base_conf_: data_handler_info {
+  key: "apollo.dreamview.CameraUpdate"
+  value {
+    data_name: "camera"
+    msg_type: "apollo.dreamview.CameraUpdate"
+    websocket_info {
+      websocket_name: "camera"
+      websocket_pipe: "/camera"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.Cyber"
+  value {
+    data_name: "cyber"
+    websocket_info {
+      websocket_name: "channelsinfo"
+      websocket_pipe: "/channelsinfo"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.HMIStatus"
+  value {
+    data_name: "hmistatus"
+    msg_type: "apollo.dreamview.HMIStatus"
+    websocket_info {
+      websocket_name: "hmistatus"
+      websocket_pipe: "/hmistatus"
+    }
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.Obstacles"
+  value {
+    data_name: "obstacle"
+    msg_type: "apollo.dreamview.Obstacles"
+    websocket_info {
+      websocket_name: "obstacle"
+      websocket_pipe: "/obstacle"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.PointCloud"
+  value {
+    data_name: "pointcloud"
+    msg_type: "apollo.dreamview.PointCloud"
+    websocket_info {
+      websocket_name: "pointcloud"
+      websocket_pipe: "/pointcloud"
+    }
+    different_for_channels: true
+  }
+}
+data_handler_info {
+  key: "apollo.dreamview.SimulationWorld"
+  value {
+    data_name: "simworld"
+    msg_type: "apollo.dreamview.SimulationWorld"
+    websocket_info {
+      websocket_name: "simworld"
+      websocket_pipe: "/simworld"
+    }
+  }
+}
+data_handler_info {
+  key: "apollo.hdmap.Map"
+  value {
+    data_name: "map"
+    msg_type: "apollo.hdmap.Map"
+    websocket_info {
+      websocket_name: "map"
+      websocket_pipe: "/map"
+    }
+  }
+}
+I1101 17:00:43.326781  5976 scheduler.cc:55] create croutine: HMI_/apollo/monitor/system_status
+I1101 17:00:43.327204  5976 scheduler.cc:55] create croutine: HMI_/apollo/cyber/record_info
+I1101 17:00:43.327436  5976 scheduler.cc:55] create croutine: HMI_/apollo/localization/pose
+I1101 17:00:43.327728  5976 scheduler.cc:55] create croutine: HMI_/apollo/canbus/chassis
+I1101 17:00:43.327869  5976 scheduler.cc:55] create croutine: /internal/task0
+I1101 17:00:43.327898  5976 scheduler.cc:55] create croutine: /internal/task1
+I1101 17:00:43.327917  5976 scheduler.cc:55] create croutine: /internal/task2
+I1101 17:00:43.327973  5976 scheduler.cc:55] create croutine: /internal/task3
+W1101 17:00:45.959470  6017 hmi_worker.cc:828] System fault. Auto disengage.
+E1101 17:00:45.959497  6017 hmi_worker.cc:320] HMIAction DISENGAGE was triggered!
+E1101 17:00:46.284248  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:00:51.470882  6017 hmi_worker.cc:533] No Chassis message received!
+E1101 17:00:56.977260  6017 hmi_worker.cc:533] No Chassis message received!
+E1101 17:01:02.492046  6017 hmi_worker.cc:533] No Chassis message received!
+E1101 17:01:02.492105  6017 hmi_worker.cc:538] Failed to change driving mode to COMPLETE_MANUAL
+E1101 17:01:02.494071  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:02.496060  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:02.498081  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:02.499972  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:02.502100  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:04.284045  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:07.284103  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:10.284190  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:12.217988  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:15.220067  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:18.218029  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:21.220183  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:24.218014  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:27.220187  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:30.218003  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:33.220118  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:36.217994  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:39.220090  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:42.218021  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:44.210022  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:47.210062  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:50.210062  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:53.210047  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:54.416086  6023 json_util.cc:62] The json has no such key: value
+E1101 17:01:54.416200  6023 hmi_worker.cc:320] HMIAction LOAD_RECORDS was triggered!
+E1101 17:01:54.416260  6023 hmi_worker.cc:1454] Failed to find records!
+E1101 17:01:54.420637  6024 simulation_world_updater.cc:952] Failed to send msg to plugin
+E1101 17:01:54.456980  6023 json_util.cc:62] The json has no such key: value
+E1101 17:01:54.457010  6023 hmi_worker.cc:320] HMIAction LOAD_RTK_RECORDS was triggered!
+E1101 17:01:54.457090  6023 json_util.cc:62] The json has no such key: value
+E1101 17:01:54.457093  6023 hmi_worker.cc:320] HMIAction LOAD_MAPS was triggered!
+E1101 17:01:54.517877  6023 json_util.cc:62] The json has no such key: channelName
+E1101 17:01:54.517938  6023 json_util.cc:84] The json has no such key: param
+I1101 17:01:54.517942  6023 hmi.cc:58] Start HMIStatus updater timer with data sending frequency: 100
+I1101 17:01:54.518003  6023 timer.cc:137] start timer [1]
+E1101 17:01:56.046500  6023 json_util.cc:62] The json has no such key: channelName
+E1101 17:01:56.046535  6023 json_util.cc:84] The json has no such key: param
+I1101 17:01:56.046540  6023 simulation_world_updater.cc:1109] Start SimulationWorld updater with data sending frequency: 100
+I1101 17:01:56.046552  6023 timer.cc:137] start timer [2]
+E1101 17:01:56.046618  6023 json_util.cc:62] The json has no such key: channelName
+E1101 17:01:56.046623  6023 json_util.cc:84] The json has no such key: param
+E1101 17:01:56.046626  6023 map_updater.cc:77] Subscribe map must bring elementIds param
+I1101 17:01:56.146206  6016 simulation_world_service.h:256] Has not received any data from /apollo/canbus/chassis
+I1101 17:01:56.146222  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:01:56.146224  6016 simulation_world_service.h:256] Has not received any data from /apollo/localization/pose
+I1101 17:01:56.146230  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:01:56.146232  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:01:56.146234  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:01:56.146234  6016 simulation_world_service.h:256] Has not received any data from /apollo/prediction
+I1101 17:01:56.146236  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:01:56.146237  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:01:56.146428  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+W1101 17:01:56.146585  6016 simulation_world_updater.cc:1144] 
+E1101 17:01:56.210084  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:56.246172  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.346164  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.446265  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.546535  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.646350  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.746146  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.846175  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:56.946236  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.046211  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.146188  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.246167  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.346165  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.446192  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.546355  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.646418  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.746198  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.846166  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:57.946167  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.046205  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.146248  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.246153  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.346163  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.446210  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.546203  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.646353  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.746773  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.846215  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:58.946147  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.046144  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.146157  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.210093  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:01:59.246137  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.346154  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.446146  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.546216  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.646169  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.746151  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.846141  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:01:59.946177  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.046188  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.146183  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.246307  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.346364  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.446362  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.546303  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.646169  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.746143  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.846179  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:00.946259  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.046162  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.146199  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.246143  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.346146  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.446182  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.546149  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.646164  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.746258  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.846222  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:01.946189  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.046368  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.146399  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.210047  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:02.246434  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.346431  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.446343  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.546239  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.646181  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.746249  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.846150  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:02.946260  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.046212  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.146173  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.246299  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.346154  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.446151  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.546285  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:03.629102  6023 hmi_worker.cc:358] HMIAction CHANGE_OPERATION(Sim_Control) was triggered!
+E1101 17:02:03.646246  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.666527  6023 json_util.cc:62] The json has no such key: value
+E1101 17:02:03.666569  6023 hmi_worker.cc:320] HMIAction LOAD_DYNAMIC_MODELS was triggered!
+I1101 17:02:03.667261  6023 scheduler.cc:55] create croutine: sim_perfect_control_/apollo/localization/pose
+I1101 17:02:03.668474  6023 scheduler.cc:55] create croutine: sim_perfect_control_/apollo/planning
+I1101 17:02:03.669518  6023 scheduler.cc:55] create croutine: sim_perfect_control_/apollo/planning/command
+I1101 17:02:03.670140  6023 scheduler.cc:55] create croutine: sim_perfect_control_/apollo/navigation
+I1101 17:02:03.670617  6023 scheduler.cc:55] create croutine: sim_perfect_control_/apollo/prediction
+I1101 17:02:03.673206  6023 hmi_worker.cc:358] HMIAction CHANGE_DYNAMIC_MODEL(Simulation Perfect Control) was triggered!
+E1101 17:02:03.673272  6023 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:03.673302  6023 timer.cc:137] start timer [3]
+I1101 17:02:03.673305  6023 timer.cc:137] start timer [4]
+E1101 17:02:03.746222  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.846160  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:03.946398  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.046463  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.146556  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.246407  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.346231  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.446177  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.546213  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.646154  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.746170  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.846207  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:04.946269  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.046193  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.146214  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.210072  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:05.246157  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.346269  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.446224  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.546206  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.646157  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.746273  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.846192  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:05.946177  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.046144  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:06.146093  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:02:06.146111  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:02:06.146112  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:02:06.146113  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:02:06.146116  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:02:06.146117  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:02:06.146198  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.246098  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.346082  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.446106  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.546100  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.646150  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.746145  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.846102  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:06.946168  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.046108  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.146147  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.246102  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.346127  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.446102  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.546121  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.646106  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.746093  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.846100  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:07.946120  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.046104  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.146127  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.210024  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:08.246091  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.346109  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.446142  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.546219  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.646126  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.746114  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.846128  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:08.946134  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.046121  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.146135  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.246155  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.346127  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.446102  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.546234  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.646286  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.746357  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.846313  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:09.946710  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.046240  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.146234  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.246168  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.346243  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.446149  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.546136  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+W1101 17:02:10.593472  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:02:10.649751  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.651744  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.653721  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.655853  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.657742  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.659726  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.661664  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.663697  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.665887  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.667691  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.669618  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.671655  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.737752  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.837697  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:10.937748  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.037703  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.137741  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.213589  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:11.237778  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.337707  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.437700  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.537811  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.637740  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.737746  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.837726  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:11.937726  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.037768  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.137763  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.238246  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.335764  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.437729  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.537755  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.637760  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.737790  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.837800  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:12.937718  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.037724  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.101649  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:13.137715  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.237726  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.337767  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.437775  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.537748  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.637753  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.737887  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.837754  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:13.937732  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.037787  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.137743  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.237736  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.337849  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.437781  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.537828  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.638140  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.737969  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.838008  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:14.937872  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:15.037642  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:02:15.037673  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:02:15.037675  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:02:15.037678  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:02:15.037681  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:02:15.037683  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:02:15.037794  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.137774  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.237757  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.337782  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.437713  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.537709  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.637718  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.737684  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.837751  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:15.937740  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.037891  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.101786  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:16.137804  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.237756  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.337702  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.437768  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.537729  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.637729  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.737690  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.837713  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:16.937706  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.037736  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.137768  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.237707  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.337782  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.437784  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.537730  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.637696  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.737722  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.837760  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:17.937750  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.037815  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.137778  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.237907  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.337776  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.437832  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.537752  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.637804  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.737732  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.837749  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:18.937891  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.037842  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.101644  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:19.137759  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.237699  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.337739  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.437789  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.537914  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.637882  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.737905  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.837877  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:19.937865  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.037964  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.137858  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.237790  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.337772  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.437799  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.537750  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.638114  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.735771  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.837718  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:20.937768  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.037724  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.137773  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.237711  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.337715  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.437723  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.537814  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.637751  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.737687  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.837764  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:21.937731  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.037775  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.101589  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:22.137759  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.237776  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.337801  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.437774  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.537758  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.637725  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.737722  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.837791  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:22.937744  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.037786  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.137939  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.237800  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.337751  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.437743  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.537744  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.637785  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.738138  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.835721  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:23.937798  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.037766  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.137760  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.237733  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.337750  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.437777  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.537763  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.637745  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.737795  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.838135  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:24.937753  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:25.037689  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:02:25.037708  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:02:25.037710  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:02:25.037725  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:02:25.037729  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:02:25.037729  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:02:25.037810  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.101730  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:25.137799  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.237763  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.337801  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.437729  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.537755  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.637778  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.737810  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.837936  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:25.937937  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.037827  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.137709  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.237722  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.337791  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.437741  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.537722  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.637777  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.737790  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.837806  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:26.937803  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.037890  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.137699  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.237746  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.337755  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.437770  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.537832  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.637732  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.737764  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.837821  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:27.937850  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.037932  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.101653  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:28.137812  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.237703  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.337719  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.437767  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.537735  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.637739  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.737802  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.837939  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:28.937886  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.037823  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.137928  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.237808  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.337743  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.437885  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.537745  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.637760  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.737754  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.837744  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:29.937798  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.037774  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.137917  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.237952  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.337821  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.437763  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.537842  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.637728  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.737751  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.837838  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:30.937762  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.037808  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.101660  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:31.137879  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.237799  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.338151  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.435765  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.537776  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.637794  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.737773  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.837793  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:31.937760  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.037781  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.137770  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.237780  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.337778  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.437755  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.537923  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.637920  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.738009  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.837940  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:32.937754  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.037788  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.138017  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.237752  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.337702  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.437736  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.537796  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.637812  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.737757  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.837745  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:33.937767  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.037762  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.101624  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:34.137745  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.237804  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.337761  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.437767  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.537737  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.637887  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.738041  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.837822  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:34.937829  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:35.037638  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:02:35.037657  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:02:35.037659  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:02:35.037662  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:02:35.037670  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:02:35.037671  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:02:35.037772  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.137733  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.237703  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.337777  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.437711  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.537714  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.637696  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.737722  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.837764  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:35.937811  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.037801  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.137760  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.237764  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.337792  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.437738  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.537735  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.637810  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.738088  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.835712  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:36.937806  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.037760  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.101646  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:37.137720  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.237708  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.337720  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.437705  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.537777  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.637753  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.737685  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.837731  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:37.937747  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.037741  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.137735  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.237742  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.337721  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.437732  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.537722  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.637765  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.737835  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.837867  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:38.937796  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.037722  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.137681  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.237702  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.337808  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.437773  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.537743  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.637765  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.737740  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.837723  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:39.937718  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.037755  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.101608  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:40.137790  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.237735  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.337702  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.437778  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.537777  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.637748  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.737787  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.837757  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:40.937812  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.037830  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.137801  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.237766  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.337760  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.437788  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.537775  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.637768  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.737772  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.837806  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:41.937775  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.037744  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.137838  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.237831  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.337842  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.437969  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.537763  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.637778  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.737751  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.837870  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:42.937773  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.037770  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.101680  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:43.137719  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.237912  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.337888  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.438082  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.537854  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.637976  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.737742  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.837872  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:43.937814  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.037818  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.137743  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.237828  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.337766  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.437721  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.537771  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.637868  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.737950  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.837980  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:44.937922  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:45.037717  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:02:45.037771  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:02:45.037772  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:02:45.037776  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:02:45.037781  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:02:45.037783  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:02:45.037957  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.137945  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.237887  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.337965  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.437851  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.537896  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.637894  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.737898  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.837960  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:45.937832  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.037811  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.101636  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:46.137897  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.237809  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.337767  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.437791  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.537722  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.637729  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.737789  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.837750  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:46.937691  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.037747  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.137704  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.237730  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.337738  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.437690  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.537691  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.637751  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.737716  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.837695  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:47.937793  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.037683  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.137737  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.237676  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.337735  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.437832  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.537933  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.637904  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.737722  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.837781  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:48.937713  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.037765  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.101604  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:49.137773  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.237716  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.337779  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.437737  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.537742  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.637687  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.737807  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.837747  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:49.937690  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.037690  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.137701  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.237759  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.337968  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.437799  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.537787  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.637720  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.737763  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.837796  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:50.937729  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.037731  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.137768  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.237836  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.337725  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.437714  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.537696  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.637692  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.737708  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.837757  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:51.937769  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.037798  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.101708  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:52.137928  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.237965  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.337795  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.437733  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.537744  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.637743  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.737694  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.837749  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:52.937731  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.037791  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.137755  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.237767  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.337724  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.438094  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.535996  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.637717  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.737743  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.837769  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:53.937736  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.037782  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.137815  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.237821  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.337795  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.437857  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.537761  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.637768  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.737720  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.837721  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:54.938040  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:02:55.037784  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:02:55.037827  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:02:55.037830  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:02:55.037837  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:02:55.037840  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:02:55.037842  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:02:55.038020  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.101656  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:55.137810  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.237749  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.337756  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.437705  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.537792  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.637770  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.737700  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.837692  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:55.937783  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.037802  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.137866  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.237937  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.337749  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.437772  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.537778  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.637713  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.737744  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.837750  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:56.937705  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.037680  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.137912  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.237746  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.337831  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.437742  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.537698  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.637702  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.737713  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.837723  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:57.937721  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.037725  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.101678  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:02:58.137919  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.237762  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.337715  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.437873  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.537768  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.637723  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.737720  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.837738  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:58.937703  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.037864  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.138005  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.235669  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.337750  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.437731  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.537714  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.637732  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.737689  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.837747  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:02:59.937691  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.037817  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.137822  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.237720  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.337807  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.437692  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.537701  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.637712  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.737707  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.837668  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:00.937767  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.037854  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.101608  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:01.137811  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.237735  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.337726  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.437739  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.537727  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.637748  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.737716  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.837692  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:01.937747  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.037842  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.137964  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.237828  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.337726  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.437773  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.537729  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.637755  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.737709  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.837702  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:02.937726  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.037848  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.137826  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.237748  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.337790  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.437804  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.537761  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.637694  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.737782  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.837709  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:03.937718  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.037847  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.101619  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:04.137837  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.237711  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.337615  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.437628  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.537659  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.637621  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.737615  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.837649  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:04.937639  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:03:05.037531  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:03:05.037546  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:03:05.037547  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:03:05.037549  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:03:05.037551  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:03:05.037552  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:03:05.037616  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.137621  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.237612  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.337628  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.437628  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.537613  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.637611  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.737735  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.837634  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:05.937631  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.037619  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.137759  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.237661  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.337602  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.437660  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.537581  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.637691  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.737636  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.837618  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:06.937613  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.037618  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.101531  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:07.137715  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.237635  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.337627  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.437606  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.537647  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.637702  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.737650  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.837639  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:07.937695  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.037663  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.137645  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.237641  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.337741  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.437943  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.537796  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.637707  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.738198  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.837833  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:08.937824  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.037925  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.137841  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.237811  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.337815  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.437916  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.537901  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.637773  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.737804  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.837886  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:09.937768  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.037832  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.101554  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:10.137976  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.237721  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.337716  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.437753  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.537744  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.637710  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.737824  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.837708  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:10.937686  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.037735  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.137709  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.237808  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.337638  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.437638  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.537681  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.637662  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.737648  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.837658  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:11.937762  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.037639  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.137667  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.237628  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.337839  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.437933  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.537636  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.637646  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.737741  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.837632  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:12.937712  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.037731  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.101545  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:13.137610  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.237813  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.337631  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.437673  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.537855  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.637668  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.737694  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.837666  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:13.937711  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.037673  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.137646  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.237676  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.239629  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.241683  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.243686  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.245635  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.247581  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.249593  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.251575  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:03:14.253501  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:03:14.253506  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:03:14.253507  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:03:14.253508  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:03:14.253509  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:03:14.253510  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:03:14.253532  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.295614  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.395653  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.495668  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.595644  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.695677  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.795644  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.895704  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:14.995627  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.095875  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.193730  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.295781  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.395661  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.495810  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.595713  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.695711  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.795723  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.895733  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:15.995666  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.095836  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.101667  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:16.195649  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.295694  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.395655  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.495870  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.595674  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.695834  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.795648  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.895900  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:16.995651  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.095741  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.195662  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.295712  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.395774  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.495647  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.595734  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.695995  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.793829  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.895879  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:17.993669  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.095681  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.195649  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.257579  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:18.295698  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.395664  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.495658  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.595633  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.695721  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.795922  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.895740  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:18.995688  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.095757  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.195712  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.295645  6016 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.395696  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.495666  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.595918  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.693657  6018 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+E1101 17:03:19.795704  6015 file.cc:135] File [/apollo/modules/map/data/sunnyvale_big_loop/base_map.bin] does not exist! 
+I1101 17:03:19.814070  6023 hmi_worker.cc:358] HMIAction CHANGE_MAP(Borregas Ave) was triggered!
+W1101 17:03:19.819617  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:03:19.825553  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/control/control_component/dag/control.dag"
+E1101 17:03:19.835462  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/prediction/dag/prediction.dag"
+E1101 17:03:19.845890  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/planning/planning_component/dag/planning.dag"
+I1101 17:03:19.853336  6023 timer.cc:144] stop timer, the timer_id: 3
+I1101 17:03:19.853343  6023 timer.cc:144] stop timer, the timer_id: 4
+I1101 17:03:19.853644  6023 timer.cc:137] start timer [3]
+I1101 17:03:19.853648  6023 timer.cc:137] start timer [4]
+E1101 17:03:19.903578  6023 json_util.cc:62] The json has no such key: channelName
+E1101 17:03:21.257586  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:03:21.653126  6023 hmi_worker.cc:358] HMIAction CHANGE_MAP(Demo) was triggered!
+W1101 17:03:21.657501  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:03:21.663934  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/control/control_component/dag/control.dag"
+E1101 17:03:21.674098  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/prediction/dag/prediction.dag"
+W1101 17:03:21.678262  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:03:21.684398  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/planning/planning_component/dag/planning.dag"
+I1101 17:03:21.695622  6023 timer.cc:144] stop timer, the timer_id: 3
+I1101 17:03:21.695634  6023 timer.cc:144] stop timer, the timer_id: 4
+I1101 17:03:21.695753  6023 timer.cc:137] start timer [3]
+I1101 17:03:21.695757  6023 timer.cc:137] start timer [4]
+E1101 17:03:22.148005  6023 json_util.cc:62] The json has no such key: channelName
+I1101 17:03:22.835489  6023 hmi_worker.cc:358] HMIAction CHANGE_MAP(Sunnyvale) was triggered!
+W1101 17:03:22.840787  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:03:22.847270  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/control/control_component/dag/control.dag"
+W1101 17:03:22.851651  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:03:22.858744  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/prediction/dag/prediction.dag"
+E1101 17:03:22.868408  6023 hmi_worker.cc:100] FAILED(15): pkill -f "/apollo/modules/planning/planning_component/dag/planning.dag"
+I1101 17:03:24.233229  6023 timer.cc:144] stop timer, the timer_id: 3
+I1101 17:03:24.233238  6023 timer.cc:144] stop timer, the timer_id: 4
+I1101 17:03:24.233353  6023 timer.cc:137] start timer [3]
+I1101 17:03:24.233356  6023 timer.cc:137] start timer [4]
+E1101 17:03:24.258685  6023 json_util.cc:62] The json has no such key: channelName
+I1101 17:03:24.259038  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:03:24.259048  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:03:24.259049  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:03:24.259051  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:03:24.259053  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:03:24.259054  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:03:24.263046  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:27.259004  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:30.258870  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:33.258941  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:03:34.192986  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:03:34.193003  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:03:34.193009  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:03:34.193011  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:03:34.193013  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:03:34.193035  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:03:36.258926  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:39.259091  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:42.258973  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:03:44.193042  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:03:44.193068  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:03:44.193069  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:03:44.193071  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:03:44.193074  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:03:44.193075  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:03:45.258970  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:03:45.823418  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:03:48.261572  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:50.511610  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:03:53.445756  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:03:53.445784  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:03:53.445786  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:03:53.445788  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:03:53.445791  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:03:53.445792  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:03:53.511590  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:56.511638  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:03:59.511617  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:02.511631  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:04:03.447809  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:04:03.447837  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:04:03.447839  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:04:03.447841  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:04:03.447845  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:04:03.447847  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:04:05.511583  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:08.511538  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:11.511593  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:04:13.447604  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:04:13.447624  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:04:13.447625  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:04:13.447628  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:04:13.447629  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:04:13.447631  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:04:14.511548  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:04:16.391903  6081 rate.cc:81] Detect backward jumps in time
+E1101 17:04:16.526048  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:19.526031  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:04:22.462023  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:04:22.462049  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:04:22.462050  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:04:22.462051  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:04:22.462054  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:04:22.462055  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:04:22.526060  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:25.526193  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:28.526221  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:31.526226  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:04:32.462042  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:04:32.462071  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:04:32.462080  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:04:32.462083  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:04:32.462085  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:04:32.462087  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:04:34.526252  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:37.526136  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:40.526114  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:04:42.462118  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:04:42.462136  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:04:42.462138  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:04:42.462139  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:04:42.462142  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:04:42.462143  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:04:43.526307  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:46.526113  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:49.526091  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:04:51.572124  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:04:51.572161  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:04:51.572163  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:04:51.572166  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:04:51.572170  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:04:51.572172  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:04:51.636070  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:54.636021  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:04:57.636045  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:00.636059  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:05:01.572156  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:01.572180  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:01.572184  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:01.572186  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:01.572192  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:01.572194  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:05:03.636097  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:06.636056  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:09.635983  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:05:11.572082  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:11.572101  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:11.572103  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:11.572104  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:11.572106  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:11.572108  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:05:12.635967  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:15.636013  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:18.636003  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:05:20.454157  6081 rate.cc:96] Detect forward jumps in time
+I1101 17:05:20.602290  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:20.602306  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:20.602308  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:20.602309  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:20.602311  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:20.602312  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:05:21.640293  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:23.666277  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:05:25.285902  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:05:26.666247  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:29.666353  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:05:30.602320  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:30.602339  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:30.602340  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:30.602341  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:30.602344  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:30.602344  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:05:32.666280  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:35.666309  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:38.666328  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:05:40.602290  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:40.602306  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:40.602308  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:40.602314  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:40.602316  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:40.602317  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:05:41.666255  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:44.666246  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:47.666281  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:05:50.602357  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:50.602378  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:50.602380  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:50.602381  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:50.602385  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:50.602386  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:05:50.666383  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:05:51.842188  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:05:53.676338  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:55.758335  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:05:58.758345  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:05:59.694451  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:05:59.694485  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:05:59.694487  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:05:59.694496  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:05:59.694509  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:05:59.694511  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:01.758383  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:04.758349  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:07.758383  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:06:09.694372  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:06:09.694392  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:06:09.694396  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:06:09.694397  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:06:09.694401  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:06:09.694404  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:10.758347  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:13.758301  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:16.758315  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:06:19.694339  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:06:19.694353  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:06:19.694355  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:06:19.694356  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:06:19.694358  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:06:19.694360  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:19.758327  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:22.758312  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:06:23.356573  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:06:25.782699  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:27.856645  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:06:28.792735  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:06:28.792754  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:06:28.792757  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:06:28.792757  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:06:28.792760  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:06:28.792761  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:30.856658  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:33.856632  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:36.856647  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:06:38.792683  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:06:38.792698  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:06:38.792699  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:06:38.792706  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:06:38.792708  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:06:38.792709  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:39.856667  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:42.856642  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:45.856668  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:06:48.792742  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:06:48.792762  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:06:48.792763  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:06:48.792765  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:06:48.792768  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:06:48.792768  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:48.856666  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:51.856647  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:54.856703  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:06:56.970722  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:06:57.906756  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:06:57.906777  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:06:57.906778  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:06:57.906780  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:06:57.906782  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:06:57.906785  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:06:59.970690  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:02.970651  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:05.970669  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:07:07.906782  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:07:07.906801  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:07:07.906803  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:07:07.906804  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:07:07.906806  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:07:07.906807  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:07:08.970647  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:11.970654  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:14.970633  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:07:17.906682  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:07:17.906697  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:07:17.906701  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:07:17.906703  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:07:17.906704  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:07:17.906706  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:07:17.970639  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:20.970647  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:23.970646  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+W1101 17:07:26.071321  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:07:26.997416  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:07:27.009435  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:07:27.009449  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:07:27.009449  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:07:27.009450  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:07:27.009452  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:07:27.009454  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:07:29.075513  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:32.073407  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:35.075455  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:07:37.009440  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:07:37.009455  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:07:37.009456  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:07:37.009459  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:07:37.009460  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:07:37.009461  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:07:38.073406  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:41.075529  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:44.073428  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:07:47.009431  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:07:47.009446  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:07:47.009447  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:07:47.009449  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:07:47.009451  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:07:47.009452  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:07:47.073405  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:50.075531  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:53.073402  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:07:56.075624  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:07:57.009443  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:07:57.009456  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:07:57.009457  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:07:57.009459  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:07:57.009469  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:07:57.009471  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+W1101 17:07:57.489311  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:07:59.099419  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:01.151407  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:04.151428  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:08:06.087459  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:08:06.087482  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:08:06.087484  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:08:06.087486  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:08:06.087487  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:08:06.087488  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:08:07.151419  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:10.151417  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:13.151424  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:08:16.087466  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:08:16.087481  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:08:16.087482  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:08:16.087484  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:08:16.087486  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:08:16.087487  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:08:16.151465  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:19.151420  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:22.151515  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:25.151448  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:08:26.087433  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:08:26.087448  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:08:26.087450  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:08:26.087451  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:08:26.087453  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:08:26.087455  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:08:28.151460  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:31.151422  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:33.263410  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:08:35.199442  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:08:35.199465  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:08:35.199467  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:08:35.199468  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:08:35.199470  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:08:35.199471  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:08:36.263432  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:39.263424  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:42.263409  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:08:45.199517  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:08:45.199534  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:08:45.199536  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:08:45.199537  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:08:45.199540  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:08:45.199541  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:08:45.263420  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:48.263407  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:51.263419  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:08:54.263422  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:08:55.199434  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:08:55.199457  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:08:55.199460  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:08:55.199460  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:08:55.199463  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:08:55.199465  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:08:57.263417  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:00.263419  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:03.263447  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:09:05.199456  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:09:05.199473  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:09:05.199476  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:09:05.199477  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:09:05.199479  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:09:05.199481  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:09:06.263424  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:09.263422  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:12.263411  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:09:15.199456  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:09:15.199481  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:09:15.199487  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:09:15.199489  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:09:15.199491  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:09:15.199493  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:09:15.263454  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:18.263415  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:21.263412  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:24.263414  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:09:25.199465  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:09:25.199481  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:09:25.199482  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:09:25.199483  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:09:25.199486  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:09:25.199487  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:09:27.263407  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:30.263522  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:33.263479  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:09:33.585460  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:09:33.585476  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:09:33.585479  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:09:33.585479  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:09:33.585481  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:09:33.585482  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:09:34.649405  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:37.649411  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:40.649420  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:09:43.585425  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:09:43.585445  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:09:43.585448  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:09:43.585448  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:09:43.585450  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:09:43.585451  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:09:43.649401  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:46.649421  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:49.649428  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:52.649454  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:09:53.585474  6016 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:09:53.585494  6016 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:09:53.585495  6016 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:09:53.585497  6016 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:09:53.585500  6016 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:09:53.585501  6016 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:09:55.649441  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:09:58.649434  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:10:01.649463  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:10:03.585494  6015 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:10:03.585512  6015 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:10:03.585515  6015 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:10:03.585520  6015 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:10:03.585523  6015 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:10:03.585525  6015 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:10:04.649446  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:10:06.837459  6015 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+E1101 17:10:09.837453  6016 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:10:12.773561  6018 simulation_world_service.h:256] Has not received any data from /apollo/sensor/gnss/odometry
+I1101 17:10:12.773581  6018 simulation_world_service.h:256] Has not received any data from /apollo/audio_detection
+I1101 17:10:12.773582  6018 simulation_world_service.h:256] Has not received any data from /apollo/storytelling
+I1101 17:10:12.773584  6018 simulation_world_service.h:256] Has not received any data from /apollo/perception/obstacles
+I1101 17:10:12.773586  6018 simulation_world_service.h:256] Has not received any data from /apollo/planning
+I1101 17:10:12.773587  6018 simulation_world_service.h:256] Has not received any data from /apollo/control
+E1101 17:10:12.837714  6018 hmi_worker.cc:1856] Running time error: monitor is not turned on!
+I1101 17:10:15.643116  5976 timer.cc:144] stop timer, the timer_id: 3
+I1101 17:10:15.643137  5976 timer.cc:144] stop timer, the timer_id: 4
+W1101 17:10:15.655398  6081 rate.cc:96] Detect forward jumps in time
+W1101 17:10:15.672150  6081 rate.cc:96] Detect forward jumps in time
+W1101 17:10:15.835860  6081 rate.cc:96] Detect forward jumps in time
+E1101 17:10:15.850466  6017 hmi_worker.cc:1856] Running time error: monitor is not turned on!
