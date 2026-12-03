@@ -4,30 +4,30 @@ mainboard_process_cmdline : "mainboard
 -d
 /apollo/modules/prediction/dag/prediction.dag
 "
-mainboard_process_context_switches_involuntary_second : 1
-mainboard_process_context_switches_voluntary_second : 9104
-mainboard_process_cpu_usage : 0.059
-mainboard_process_cpu_usage_system : 0.030
-mainboard_process_cpu_usage_user : 0.029
+mainboard_process_context_switches_involuntary_second : 122
+mainboard_process_context_switches_voluntary_second : 8118
+mainboard_process_cpu_usage : 0.595
+mainboard_process_cpu_usage_system : 0.046
+mainboard_process_cpu_usage_user : 0.549
 mainboard_process_disk_read_bytes_second : 0
-mainboard_process_disk_write_bytes_second : 1535
-mainboard_process_faults_major : 223
+mainboard_process_disk_write_bytes_second : 13106
+mainboard_process_faults_major : 1
 mainboard_process_faults_minor_second : 0
 mainboard_process_fd_count : 30
 mainboard_process_inblocks_second : 0
-mainboard_process_io_read_bytes_second : 536
+mainboard_process_io_read_bytes_second : 579
 mainboard_process_io_read_second : 5
-mainboard_process_io_write_bytes_second : 907
-mainboard_process_io_write_second : 0
-mainboard_process_memory_data_and_stack : 1880018944
-mainboard_process_memory_resident : 1298751488
-mainboard_process_memory_shared : 263766016
+mainboard_process_io_write_bytes_second : 11926
+mainboard_process_io_write_second : 47
+mainboard_process_memory_data_and_stack : 4188708864
+mainboard_process_memory_resident : 3615076352
+mainboard_process_memory_shared : 279203840
 mainboard_process_memory_text : 606208
-mainboard_process_memory_virtual : 6931415040
+mainboard_process_memory_virtual : 9247707136
 mainboard_process_nice : 0
-mainboard_process_outblocks_second : 3
+mainboard_process_outblocks_second : 26
 mainboard_process_priority : 20
 mainboard_process_thread_count : 54
-mainboard_process_uptime : 5224.730648
+mainboard_process_uptime : 1509.246498
 mainboard_process_username : "unknown (No such device or address)"
 mainboard_process_work_dir : "/apollo_workspace"

@@ -51,6 +51,18 @@ bool Rerouting::ChangeLaneFailRerouting() {
       return true;
     }
   }
+  // xh_2026: if a change-lane reference line already exists this frame, the
+  // system is executing a routing-preset lane change. Sending a rerouting
+  // request now would use sparse waypoints (frame.cc, no change_lane_type)
+  // and wipe the lane-change segment, so skip it. In non-lane-change cases
+  // all reference lines have IsChangeLanePath() == false, so this loop is a
+  // no-op and behavior is unchanged.
+  for (const auto& rli : frame_->reference_line_info()) {
+    if (rli.IsChangeLanePath()) {
+      ADEBUG << "Skip rerouting while lane change reference line exists.";
+      return true;
+    }
+  }
   const auto& segments = reference_line_info_->Lanes();
   // 1. If current reference line is drive forward, no rerouting.
   if (segments.NextAction() == routing::FORWARD) {
@@ -110,13 +122,8 @@ bool Rerouting::ChangeLaneFailRerouting() {
     ADEBUG << "Skip rerouting and wait for previous rerouting result";
     return true;
   }
-  if (!frame_->Rerouting(injector_->planning_context())) {
-    AERROR << "Failed to send rerouting request";
-    return false;
-  }
-
-  // store last rerouting time.
-  rerouting->set_last_rerouting_time(current_time);
+  // xh_2026: skip rerouting to keep the lane change intention alive.
+  ADEBUG << "xh_2026: skip rerouting to keep lane change intention.";
   return true;
 }
 

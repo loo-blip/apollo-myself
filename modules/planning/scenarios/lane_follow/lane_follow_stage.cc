@@ -144,6 +144,16 @@ StageResult LaneFollowStage::PlanOnReferenceLine(
          << reference_line_info->IsChangeLanePath();
 
   StageResult ret;
+  // [XHDBG] rli 身份与入口状态
+  {
+    const auto& slb = reference_line_info->AdcSlBoundary();
+    AINFO << "[XHDBG] ENTER rli="
+          << (reference_line_info->IsChangeLanePath() ? "CL" : "EGO")
+          << " reusable=" << reference_line_info->path_reusable()
+          << " path_empty_in=" << reference_line_info->path_data().Empty()
+          << " l=" << (slb.start_l() + slb.end_l()) * 0.5
+          << " seq=" << frame->SequenceNum();
+  }
   for (auto task : task_list_) {
     const double start_timestamp = Clock::NowInSeconds();
     const auto start_planning_perf_timestamp =
@@ -159,6 +169,16 @@ StageResult LaneFollowStage::PlanOnReferenceLine(
            << "]:" << reference_line_info->PathSpeedDebugString();
     ADEBUG << task->Name() << " time spend: " << time_diff_ms << " ms.";
     RecordDebugInfo(reference_line_info, task->Name(), time_diff_ms);
+    // [XHDBG] 四个会产出/兜底路径的任务之后，路径是否仍为空
+    if (reference_line_info->path_data().Empty()) {
+      const std::string dbg_tn = task->Name();
+      if (dbg_tn == "LANE_CHANGE_PATH" || dbg_tn == "LANE_FOLLOW_PATH" ||
+          dbg_tn == "LANE_BORROW_PATH" || dbg_tn == "FALLBACK_PATH") {
+        AINFO << "[XHDBG] EMPTY_AFTER task=" << dbg_tn << " rli="
+              << (reference_line_info->IsChangeLanePath() ? "CL" : "EGO")
+              << " seq=" << frame->SequenceNum();
+      }
+    }
 
     const auto end_planning_perf_timestamp =
         std::chrono::duration<double>(

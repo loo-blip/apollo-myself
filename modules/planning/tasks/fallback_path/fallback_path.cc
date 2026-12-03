@@ -15,6 +15,7 @@
  *****************************************************************************/
 
 #include "modules/planning/tasks/fallback_path/fallback_path.h"
+#include <algorithm>
 #include <memory>
 #include <string>
 #include <utility>
@@ -42,6 +43,12 @@ bool FallbackPath::Init(const std::string& config_dir, const std::string& name,
 
 apollo::common::Status FallbackPath::Process(
     Frame* frame, ReferenceLineInfo* reference_line_info) {
+  AINFO << "[XHDBG] FBP_CLS path_empty="
+        << reference_line_info->path_data().Empty()
+        << " CL=" << reference_line_info->IsChangeLanePath()
+        << " -> " << ((!reference_line_info->path_data().Empty() ||
+                       reference_line_info->IsChangeLanePath())
+                          ? "skip" : "run");
   if (!reference_line_info->path_data().Empty() ||
       reference_line_info->IsChangeLanePath()) {
     return Status::OK();
@@ -86,7 +93,36 @@ bool FallbackPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
     AERROR << "Failed to decide a rough boundary based on adc.";
     return false;
   }
+  // xh_2026: 兜底路径必须有一帧可行解。变道中途自车 l 可能落在 GetBoundaryFromSelfLane
+  // 给出的本车道边界之外（日志里 ego_l=0.722 > l_upper=0.711），起点在约束外会让
+  // piecewise jerk 直接 primal infeasible -> 空路径 -> 控制挂 N。这里强制把起点附近的
+  // 上下界撑开到包住 ego_l（带 0.1m 余量），后续点按 s 衰减回原边界，保证连续性。
+  {
+    const double ego_l = init_sl_state_.second[0];
+    const double ego_s = init_sl_state_.first[0];
+    constexpr double kXhEgoMargin = 0.1;
+    constexpr double kXhEgoBlendDist = 5.0;
+    for (auto& bound : path_bound) {
+      const double ds = std::abs(bound.s - ego_s);
+      if (ds >= kXhEgoBlendDist) {
+        continue;
+      }
+      const double weight = (kXhEgoBlendDist - ds) / kXhEgoBlendDist;
+      const double lo = std::min(bound.l_lower.l, ego_l - kXhEgoMargin);
+      const double hi = std::max(bound.l_upper.l, ego_l + kXhEgoMargin);
+      bound.l_lower.l = bound.l_lower.l * (1.0 - weight) + lo * weight;
+      bound.l_upper.l = bound.l_upper.l * (1.0 - weight) + hi * weight;
+    }
+  }
   path_bound.set_label(absl::StrCat("fallback/", "self"));
+  // [XHDBG] 兜底边界与自车横向位置（不可行怀疑点）
+  if (!path_bound.empty()) {
+    AINFO << "[XHDBG] FBP_BOUND ego_l=" << init_sl_state_.second[0]
+          << " ego_s=" << init_sl_state_.first[0]
+          << " l_low0=" << path_bound.front().l_lower.l
+          << " l_up0=" << path_bound.front().l_upper.l
+          << " n=" << path_bound.size();
+  }
   RecordDebugInfo(path_bound, path_bound.label(), reference_line_info_);
   return true;
 }

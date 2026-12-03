@@ -5,30 +5,30 @@ true
 false
 --flagfile=/apollo/modules/common/data/global_flagfile.txt
 "
-agent_server_process_context_switches_involuntary_second : 4
-agent_server_process_context_switches_voluntary_second : 9757
-agent_server_process_cpu_usage : 0.067
-agent_server_process_cpu_usage_system : 0.041
-agent_server_process_cpu_usage_user : 0.026
+agent_server_process_context_switches_involuntary_second : 25
+agent_server_process_context_switches_voluntary_second : 8514
+agent_server_process_cpu_usage : 0.153
+agent_server_process_cpu_usage_system : 0.086
+agent_server_process_cpu_usage_user : 0.067
 agent_server_process_disk_read_bytes_second : 0
-agent_server_process_disk_write_bytes_second : 1919
-agent_server_process_faults_major : 0
+agent_server_process_disk_write_bytes_second : 40547
+agent_server_process_faults_major : 408
 agent_server_process_faults_minor_second : 0
 agent_server_process_fd_count : 39
 agent_server_process_inblocks_second : 0
-agent_server_process_io_read_bytes_second : 1174
+agent_server_process_io_read_bytes_second : 1511
 agent_server_process_io_read_second : 6
-agent_server_process_io_write_bytes_second : 1042
-agent_server_process_io_write_second : 0
-agent_server_process_memory_data_and_stack : 1028620288
-agent_server_process_memory_resident : 506241024
-agent_server_process_memory_shared : 314003456
+agent_server_process_io_write_bytes_second : 39577
+agent_server_process_io_write_second : 17
+agent_server_process_memory_data_and_stack : 1041530880
+agent_server_process_memory_resident : 254951424
+agent_server_process_memory_shared : 227934208
 agent_server_process_memory_text : 1011712
 agent_server_process_memory_virtual : 8517505024
 agent_server_process_nice : 0
-agent_server_process_outblocks_second : 4
+agent_server_process_outblocks_second : 79
 agent_server_process_priority : 20
 agent_server_process_thread_count : 33
-agent_server_process_uptime : 5211.969384
+agent_server_process_uptime : 15210.324410
 agent_server_process_username : "unknown (No such device or address)"
 agent_server_process_work_dir : "/apollo_workspace"

@@ -4,35 +4,35 @@ mainboard_process_cmdline : "mainboard
 -d
 /home/q/.apollo/dreamview/plugins/studio_connector/studio_connector.dag
 -p
-mainboard_default_1226
+mainboard_default_1050
 -s
 CYBER_DEFAULT
 --disable_plugin_autoload
 "
-mainboard_process_context_switches_involuntary_second : 1
-mainboard_process_context_switches_voluntary_second : 9100
-mainboard_process_cpu_usage : 0.059
-mainboard_process_cpu_usage_system : 0.036
-mainboard_process_cpu_usage_user : 0.023
+mainboard_process_context_switches_involuntary_second : 4
+mainboard_process_context_switches_voluntary_second : 7712
+mainboard_process_cpu_usage : 0.116
+mainboard_process_cpu_usage_system : 0.075
+mainboard_process_cpu_usage_user : 0.040
 mainboard_process_disk_read_bytes_second : 0
-mainboard_process_disk_write_bytes_second : 1152
-mainboard_process_faults_major : 22
+mainboard_process_disk_write_bytes_second : 1229
+mainboard_process_faults_major : 98
 mainboard_process_faults_minor_second : 0
 mainboard_process_fd_count : 24
 mainboard_process_inblocks_second : 0
-mainboard_process_io_read_bytes_second : 490
+mainboard_process_io_read_bytes_second : 565
 mainboard_process_io_read_second : 5
-mainboard_process_io_write_bytes_second : 505
+mainboard_process_io_write_bytes_second : 539
 mainboard_process_io_write_second : 0
-mainboard_process_memory_data_and_stack : 538464256
-mainboard_process_memory_resident : 410542080
-mainboard_process_memory_shared : 162332672
+mainboard_process_memory_data_and_stack : 563630080
+mainboard_process_memory_resident : 93380608
+mainboard_process_memory_shared : 72798208
 mainboard_process_memory_text : 606208
-mainboard_process_memory_virtual : 1809895424
+mainboard_process_memory_virtual : 1835069440
 mainboard_process_nice : 0
 mainboard_process_outblocks_second : 2
 mainboard_process_priority : 20
 mainboard_process_thread_count : 31
-mainboard_process_uptime : 5383.738844
+mainboard_process_uptime : 15516.830817
 mainboard_process_username : "unknown (No such device or address)"
 mainboard_process_work_dir : "/apollo_workspace"

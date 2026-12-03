@@ -8,30 +8,30 @@ monitor
 -s
 CYBER_DEFAULT
 "
-mainboard_process_context_switches_involuntary_second : 1
-mainboard_process_context_switches_voluntary_second : 9587
-mainboard_process_cpu_usage : 0.066
-mainboard_process_cpu_usage_system : 0.040
-mainboard_process_cpu_usage_user : 0.026
+mainboard_process_context_switches_involuntary_second : 11
+mainboard_process_context_switches_voluntary_second : 8288
+mainboard_process_cpu_usage : 0.138
+mainboard_process_cpu_usage_system : 0.071
+mainboard_process_cpu_usage_user : 0.066
 mainboard_process_disk_read_bytes_second : 0
-mainboard_process_disk_write_bytes_second : 1535
-mainboard_process_faults_major : 127
+mainboard_process_disk_write_bytes_second : 2048
+mainboard_process_faults_major : 148
 mainboard_process_faults_minor_second : 0
 mainboard_process_fd_count : 19
 mainboard_process_inblocks_second : 0
-mainboard_process_io_read_bytes_second : 4845
-mainboard_process_io_read_second : 93
-mainboard_process_io_write_bytes_second : 780
-mainboard_process_io_write_second : 1
-mainboard_process_memory_data_and_stack : 508628992
-mainboard_process_memory_resident : 339865600
-mainboard_process_memory_shared : 94199808
+mainboard_process_io_read_bytes_second : 3809
+mainboard_process_io_read_second : 75
+mainboard_process_io_write_bytes_second : 994
+mainboard_process_io_write_second : 3
+mainboard_process_memory_data_and_stack : 523313152
+mainboard_process_memory_resident : 106094592
+mainboard_process_memory_shared : 77824000
 mainboard_process_memory_text : 606208
-mainboard_process_memory_virtual : 1442652160
+mainboard_process_memory_virtual : 1466781696
 mainboard_process_nice : 0
-mainboard_process_outblocks_second : 3
+mainboard_process_outblocks_second : 4
 mainboard_process_priority : 20
 mainboard_process_thread_count : 28
-mainboard_process_uptime : 5384.659439
+mainboard_process_uptime : 15517.817336
 mainboard_process_username : "unknown (No such device or address)"
 mainboard_process_work_dir : "/apollo_workspace"

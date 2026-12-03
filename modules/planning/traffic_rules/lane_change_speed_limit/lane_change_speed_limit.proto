@@ -1,0 +1,28 @@
+syntax = "proto2";
+
+package apollo.planning;
+
+// 变道区限速规则的私有配置，只被本规则读取，不进任何全局配置。
+message LaneChangeSpeedLimitConfig {
+  // 变道区限速值，单位 m/s。赛题要求 30km/h = 8.3333m/s，
+  // 这里取 8.0 留 0.33m/s 余量，防止定位/时间戳抖动导致的偶发超速帧。
+  optional double speed_limit = 1 [default = 8.0];
+
+  // 变道区长度，从 ego 当前位置起算，单位 m。
+  // 8.0m/s 下 60m 约 7.5s，足够走完一次变道；实测不够就调大。
+  optional double change_lane_zone_length = 2 [default = 60.0];
+
+  // 减速缓冲段长度，单位 m。把限速上界从 ramp_speed_ratio×limit 阶梯降到 limit，
+  // 避免第一帧就被硬压到限速值而急刹。
+  optional double ramp_distance = 3 [default = 20.0];
+
+  // 缓冲段起始上界 = min(当前车速, speed_limit × ramp_speed_ratio)。
+  optional double ramp_speed_ratio = 4 [default = 1.5];
+
+  // 缓冲段阶梯档数，档数越多减速越平顺，越小越简单。
+  optional uint32 ramp_step_count = 5 [default = 4];
+
+  // 是否同时压巡航速度上限。默认关，原因见文档 §5：
+  // LimitCruiseSpeed 没有 s 维度，开了会抵消缓冲段、导致首帧急刹。
+  optional bool enable_cruise_cap = 6 [default = false];
+}

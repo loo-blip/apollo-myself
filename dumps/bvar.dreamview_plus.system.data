@@ -3,30 +3,30 @@ dreamview_plus_kernel_version : "Linux in-dev-docker 6.18.58.1-microsoft-standar
 dreamview_plus_process_cmdline : "dreamview_plus
 --flagfile=/apollo/modules/dreamview_plus/conf/dreamview.conf
 "
-dreamview_plus_process_context_switches_involuntary_second : 1
-dreamview_plus_process_context_switches_voluntary_second : 9543
-dreamview_plus_process_cpu_usage : 0.071
-dreamview_plus_process_cpu_usage_system : 0.018
-dreamview_plus_process_cpu_usage_user : 0.053
+dreamview_plus_process_context_switches_involuntary_second : 37
+dreamview_plus_process_context_switches_voluntary_second : 8813
+dreamview_plus_process_cpu_usage : 0.216
+dreamview_plus_process_cpu_usage_system : 0.069
+dreamview_plus_process_cpu_usage_user : 0.147
 dreamview_plus_process_disk_read_bytes_second : 0
-dreamview_plus_process_disk_write_bytes_second : 9980
-dreamview_plus_process_faults_major : 359
+dreamview_plus_process_disk_write_bytes_second : 22112
+dreamview_plus_process_faults_major : 951
 dreamview_plus_process_faults_minor_second : 1
-dreamview_plus_process_fd_count : 91
+dreamview_plus_process_fd_count : 84
 dreamview_plus_process_inblocks_second : 0
-dreamview_plus_process_io_read_bytes_second : 539
+dreamview_plus_process_io_read_bytes_second : 551
 dreamview_plus_process_io_read_second : 5
-dreamview_plus_process_io_write_bytes_second : 8682
-dreamview_plus_process_io_write_second : 9
-dreamview_plus_process_memory_data_and_stack : 1000562688
-dreamview_plus_process_memory_resident : 573112320
-dreamview_plus_process_memory_shared : 205664256
+dreamview_plus_process_io_write_bytes_second : 20723
+dreamview_plus_process_io_write_second : 214
+dreamview_plus_process_memory_data_and_stack : 1025728512
+dreamview_plus_process_memory_resident : 203636736
+dreamview_plus_process_memory_shared : 137515008
 dreamview_plus_process_memory_text : 684032
-dreamview_plus_process_memory_virtual : 2379141120
+dreamview_plus_process_memory_virtual : 2735812608
 dreamview_plus_process_nice : 0
-dreamview_plus_process_outblocks_second : 19
+dreamview_plus_process_outblocks_second : 43
 dreamview_plus_process_priority : 20
 dreamview_plus_process_thread_count : 72
-dreamview_plus_process_uptime : 5384.094555
+dreamview_plus_process_uptime : 15517.099478
 dreamview_plus_process_username : "unknown (No such device or address)"
 dreamview_plus_process_work_dir : "/apollo_workspace"

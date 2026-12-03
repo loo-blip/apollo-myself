@@ -1,0 +1,6 @@
+speed_limit: 8.0
+change_lane_zone_length: 60.0
+ramp_distance: 20.0
+ramp_speed_ratio: 1.5
+ramp_step_count: 4
+enable_cruise_cap: false

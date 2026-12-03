@@ -10,30 +10,30 @@ mainboard_process_cmdline : "mainboard
 -d
 /apollo/modules/external_command/process_component/dag/external_command_process.dag
 "
-mainboard_process_context_switches_involuntary_second : 3
-mainboard_process_context_switches_voluntary_second : 9659
-mainboard_process_cpu_usage : 0.170
-mainboard_process_cpu_usage_system : 0.017
-mainboard_process_cpu_usage_user : 0.154
-mainboard_process_disk_read_bytes_second : 0
-mainboard_process_disk_write_bytes_second : 11131
-mainboard_process_faults_major : 269
-mainboard_process_faults_minor_second : 20
+mainboard_process_context_switches_involuntary_second : 40
+mainboard_process_context_switches_voluntary_second : 8470
+mainboard_process_cpu_usage : 0.286
+mainboard_process_cpu_usage_system : 0.069
+mainboard_process_cpu_usage_user : 0.217
+mainboard_process_disk_read_bytes_second : 410
+mainboard_process_disk_write_bytes_second : 625810
+mainboard_process_faults_major : 0
+mainboard_process_faults_minor_second : 1
 mainboard_process_fd_count : 42
-mainboard_process_inblocks_second : 0
-mainboard_process_io_read_bytes_second : 541
+mainboard_process_inblocks_second : 1
+mainboard_process_io_read_bytes_second : 570
 mainboard_process_io_read_second : 5
-mainboard_process_io_write_bytes_second : 9929
-mainboard_process_io_write_second : 18
+mainboard_process_io_write_bytes_second : 624072
+mainboard_process_io_write_second : 1466
 mainboard_process_memory_data_and_stack : 1143021568
-mainboard_process_memory_resident : 707248128
-mainboard_process_memory_shared : 295190528
+mainboard_process_memory_resident : 732135424
+mainboard_process_memory_shared : 319311872
 mainboard_process_memory_text : 606208
-mainboard_process_memory_virtual : 6332534784
+mainboard_process_memory_virtual : 6346838016
 mainboard_process_nice : 0
-mainboard_process_outblocks_second : 22
+mainboard_process_outblocks_second : 1222
 mainboard_process_priority : 20
 mainboard_process_thread_count : 44
-mainboard_process_uptime : 5224.756567
+mainboard_process_uptime : 639.100742
 mainboard_process_username : "unknown (No such device or address)"
 mainboard_process_work_dir : "/apollo_workspace"
