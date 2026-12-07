@@ -1,0 +1,6 @@
+lane_width_buffer: 2.0
+path_optimizer_config {
+  l_weight: 50.0
+  path_reference_l_weight: 50.0
+  lateral_derivative_bound_default: 3.0
+}

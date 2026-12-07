@@ -22,8 +22,11 @@
 
 #include "cyber/common/log.h"
 #include "cyber/time/clock.h"
+#include "modules/common_msgs/perception_msgs/perception_obstacle.pb.h"
+#include "modules/common_msgs/planning_msgs/decision.pb.h"
 #include "modules/map/pnc_map/path.h"
 #include "modules/planning/planning_base/common/frame.h"
+#include "modules/planning/planning_base/common/path_decision.h"
 #include "modules/planning/planning_base/common/planning_context.h"
 #include "modules/planning/planning_base/common/util/util.h"
 
@@ -41,6 +44,34 @@ StageResult YieldSignStageApproach::Process(
 
   auto scenario_context = GetContextAs<YieldSignContext>();
   scenario_config_.CopyFrom(scenario_context->scenario_config);
+
+  // 赛题四 U 型弯：APPROACH 阶段也忽略对向来车 + 静态障碍物纵向 ignore，
+  // 移除 STOP 停止墙（否则让行标志附近的锥桶会触发 STOP，speed 优化无解）。
+  for (auto& reference_line_info : *frame->mutable_reference_line_info()) {
+    auto* path_decision = reference_line_info.path_decision();
+    if (path_decision == nullptr) {
+      continue;
+    }
+    ObjectDecisionType ignore_decision;
+    ignore_decision.mutable_ignore();
+    for (const auto* obstacle : path_decision->obstacles().Items()) {
+      if (obstacle == nullptr || obstacle->IsVirtual()) {
+        continue;
+      }
+      const auto type = obstacle->Perception().type();
+      if (type == apollo::perception::PerceptionObstacle::VEHICLE) {
+        path_decision->AddLateralDecision("yield_approach_ignore_vehicle",
+                                          obstacle->Id(), ignore_decision);
+        path_decision->AddLongitudinalDecision("yield_approach_ignore_vehicle",
+                                               obstacle->Id(), ignore_decision);
+      } else if (type == apollo::perception::PerceptionObstacle::UNKNOWN ||
+                 type ==
+                     apollo::perception::PerceptionObstacle::UNKNOWN_UNMOVABLE) {
+        path_decision->AddLongitudinalDecision("yield_approach_ignore_static",
+                                               obstacle->Id(), ignore_decision);
+      }
+    }
+  }
 
   StageResult result = ExecuteTaskOnReferenceLine(planning_init_point, frame);
   if (result.HasError()) {
@@ -95,6 +126,13 @@ StageResult YieldSignStageApproach::Process(
         ADEBUG << "yield_sign[" << yield_sign_overlap_id << "] obstacle_id["
                << obstacle_id << "] type[" << obstacle_type_name << "]";
         if (obstacle->IsVirtual()) {
+          continue;
+        }
+
+        // 赛题四 U 型弯：APPROACH 阶段也忽略对向来车（车辆），不等待，
+        // 直接进入 CREEP/cruise 软限速过弯掉头。
+        if (obstacle->Perception().type() ==
+            apollo::perception::PerceptionObstacle::VEHICLE) {
           continue;
         }
 

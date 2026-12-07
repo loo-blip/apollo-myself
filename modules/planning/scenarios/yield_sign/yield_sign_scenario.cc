@@ -89,6 +89,10 @@ bool YieldSignScenario::IsTransferable(const Scenario* other_scenario,
 }
 
 bool YieldSignScenario::Exit(Frame* frame) {
+  // 恢复参考线拼接横向容差 + 障碍物横向缓冲 + 变道成功冻结时间为默认值。
+  FLAGS_reference_line_stitch_error_tolerance = 0.1;
+  FLAGS_obstacle_lat_buffer = 0.4;
+  FLAGS_change_lane_success_freeze_time = 3;
   injector_->planning_context()
       ->mutable_planning_status()
       ->mutable_yield_sign()
@@ -97,6 +101,14 @@ bool YieldSignScenario::Exit(Frame* frame) {
 }
 
 bool YieldSignScenario::Enter(Frame* frame) {
+  // 赛题四 U 型弯：放宽参考线拼接横向容差到 3.0，允许掉头跨越对向车道时
+  // 相邻参考线段拼接成功，否则参考线停在掉头前、终点超出、生成停止墙。
+  FLAGS_reference_line_stitch_error_tolerance = 3.0;
+  // 加大障碍物横向缓冲到 0.6（折中：太小擦锥桶，太大 nudge 会把 path_bound
+  // 收紧到矛盾、路径优化无解导致挂 N 档）。
+  FLAGS_obstacle_lat_buffer = 0.6;
+  // 变道成功后冻结 15 秒，避免掉头汇入车流时反复变道（犹豫不决）。
+  FLAGS_change_lane_success_freeze_time = 15;
   // get first_encountered yield_sign
   const auto& reference_line_info = frame->reference_line_info().front();
   std::string current_yield_sign_overlap_id;

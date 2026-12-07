@@ -2,4 +2,5 @@
     <class type="apollo::planning::YieldSignScenario" base_class="apollo::planning::Scenario"></class>
     <class type="apollo::planning::YieldSignStageApproach" base_class="apollo::planning::Stage"></class>
     <class type="apollo::planning::YieldSignStageCreep" base_class="apollo::planning::Stage"></class>
+    <class type="apollo::planning::YieldSignStageIntersectionCruise" base_class="apollo::planning::Stage"></class>
 </library>

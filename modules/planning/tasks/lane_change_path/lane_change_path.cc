@@ -25,6 +25,7 @@
 
 #include "cyber/time/clock.h"
 #include "modules/common/configs/vehicle_config_helper.h"
+#include "modules/planning/planning_base/gflags/planning_gflags.h"
 #include "modules/planning/planning_base/common/planning_context.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_generation.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_util/path_assessment_decider_util.h"
@@ -265,7 +266,7 @@ void LaneChangePath::UpdateLaneChangeStatus() {
     } else if (prev_status->status() ==
                ChangeLaneStatus::CHANGE_LANE_FINISHED) {
       if (now - prev_status->timestamp() >
-          config_.change_lane_success_freeze_time()) {
+          FLAGS_change_lane_success_freeze_time) {
         UpdateStatus(now, ChangeLaneStatus::IN_CHANGE_LANE, change_lane_id);
         AINFO << "change lane again after success";
       }

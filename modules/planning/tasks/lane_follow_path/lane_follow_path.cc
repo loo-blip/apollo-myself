@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "modules/common/configs/vehicle_config_helper.h"
+#include "modules/common_msgs/perception_msgs/perception_obstacle.pb.h"
 #include "modules/planning/planning_base/common/util/print_debug_info.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_generation.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_util/path_assessment_decider_util.h"
@@ -107,6 +108,24 @@ bool LaneFollowPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
       bound_point.l_upper.l += config_.lane_width_buffer();
       bound_point.l_lower.l -= config_.lane_width_buffer();
     }
+    // 拓宽道路：再用地图的道路宽度（含路肩/对向车道）扩大 path_bound，
+    // 让 U 型弯掉头有更大横向空间走外圈，而不只限于车道 + buffer。
+    // 并放宽道路边界容差，允许超出道路边界一点（压路肩走外圈）。
+    const auto& reference_line = reference_line_info_->reference_line();
+    static constexpr double kRoadBoundaryTolerance = 0.5;
+    for (auto& bound_point : path_bound) {
+      double road_left_width = 0.0;
+      double road_right_width = 0.0;
+      if (reference_line.GetRoadWidth(bound_point.s, &road_left_width,
+                                      &road_right_width)) {
+        bound_point.l_upper.l =
+            std::max(bound_point.l_upper.l,
+                     road_left_width + kRoadBoundaryTolerance);
+        bound_point.l_lower.l =
+            std::min(bound_point.l_lower.l,
+                     -road_right_width - kRoadBoundaryTolerance);
+      }
+    }
   }
   if (is_include_adc) {
     PathBoundsDeciderUtil::ExtendBoundaryByADC(
@@ -133,7 +152,7 @@ bool LaneFollowPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
   if (!PathBoundsDeciderUtil::GetBoundaryFromStaticObstacles(
           *reference_line_info_, &obs_sl_polygons, init_sl_state_, &path_bound,
           &blocking_obstacle_id, &path_narrowest_width,
-          config_.force_left_nudge())) {
+          config_.force_left_nudge(), config_.nudge_by_space())) {
     const std::string msg =
         "Failed to decide fine tune the boundaries after "
         "taking into consideration all static obstacles.";
@@ -261,7 +280,8 @@ bool LaneFollowPath::AssessPath(std::vector<PathData>* candidate_path_data,
   RecordDebugInfo(curr_path_data, curr_path_data.path_label(),
                   reference_line_info_);
   if (!PathAssessmentDeciderUtil::IsValidRegularPath(*reference_line_info_,
-                                                     curr_path_data)) {
+                                                     curr_path_data,
+                                                     config_.check_collision())) {
     AINFO << "Lane follow path is invalid";
     return false;
   }

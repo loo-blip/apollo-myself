@@ -98,9 +98,8 @@ bool ReferenceLine::Stitch(const ReferenceLine& other) {
   const auto& accumulated_s = other.map_path().accumulated_s();
   const auto& other_points = other.reference_points();
   auto lower = accumulated_s.begin();
-  static constexpr double kStitchingError = 1e-1;
   if (first_join) {
-    if (first_sl.l() > kStitchingError) {
+    if (first_sl.l() > FLAGS_reference_line_stitch_error_tolerance) {
       AERROR << "lateral stitching error on first join of reference line too "
                 "big, stitching fails";
       return false;
@@ -112,7 +111,7 @@ bool ReferenceLine::Stitch(const ReferenceLine& other) {
                              other_points.begin() + start_i);
   }
   if (last_join) {
-    if (last_sl.l() > kStitchingError) {
+    if (last_sl.l() > FLAGS_reference_line_stitch_error_tolerance) {
       AERROR << "lateral stitching error on first join of reference line too "
                 "big, stitching fails";
       return false;

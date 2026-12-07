@@ -40,6 +40,13 @@ struct YieldSignContext : public ScenarioContext {
   ScenarioYieldSignConfig scenario_config;
   std::vector<std::string> current_yield_sign_overlap_ids;
   double creep_start_time = 0.0;
+  double creep_init_heading = 0.0;  // 进入 CREEP 时的车航向，判断掉头转过 45°
+  bool creep_heading_inited = false;
+  double creep_t_cross = 0.0;       // CREEP 上一帧的横穿耗时
+  double cruise_start_time = 0.0;  // cruise 阶段开始时间，用于汇入车流的等待衰减
+  double cruise_t_cross = 0.0;     // 上一帧的横穿耗时（轨迹 time duration）
+  double cruise_init_heading = 0.0;  // 进入 cruise 时的车航向，判断掉头转过 45°
+  bool cruise_heading_inited = false;  // 是否已记录初始航向
 };
 
 class YieldSignScenario : public Scenario {

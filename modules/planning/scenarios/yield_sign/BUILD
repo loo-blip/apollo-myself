@@ -15,11 +15,13 @@ apollo_plugin(
     srcs = [
         "stage_approach.cc",
         "stage_creep.cc",
+        "stage_intersection_cruise.cc",
         "yield_sign_scenario.cc",
     ],
     hdrs = [
         "stage_approach.h",
         "stage_creep.h",
+        "stage_intersection_cruise.h",
         "yield_sign_scenario.h",
     ],
     copts = ["-DMODULE_NAME=\\\"planning\\\""],

@@ -68,6 +68,14 @@ DEFINE_double(look_forward_extend_distance, 50,
 DEFINE_double(reference_line_stitch_overlap_distance, 20,
               "The overlap distance with the existing reference line when "
               "stitching the existing reference line");
+DEFINE_double(reference_line_stitch_error_tolerance, 0.1,
+              "The max lateral error tolerance when stitching reference line. "
+              "U-turn scenario relaxes it to 3.0 to allow stitching across "
+              "the opposite lane.");
+DEFINE_double(change_lane_success_freeze_time, 3,
+              "Freeze time after a successful lane change before allowing the "
+              "next one. U-turn scenario relaxes it to 15 to avoid oscillation "
+              "when merging back into the traffic flow.");
 
 DEFINE_bool(enable_smooth_reference_line, true,
             "enable smooth the map reference line");

@@ -81,18 +81,14 @@ void YieldSign::MakeDecisions(Frame* const frame,
       continue;
     }
 
-    // build stop decision
-    ADEBUG << "BuildStopDecision: yield_sign[" << yield_sign_overlap.object_id
-           << "] start_s[" << yield_sign_overlap.start_s << "]";
-    const std::string virtual_obstacle_id =
-        YIELD_SIGN_VO_ID_PREFIX + yield_sign_overlap.object_id;
-    const std::vector<std::string> wait_for_obstacle_ids(
-        yield_sign_status.wait_for_obstacle_id().begin(),
-        yield_sign_status.wait_for_obstacle_id().end());
-    util::BuildStopDecision(
-        virtual_obstacle_id, yield_sign_overlap.start_s,
-        config_.stop_distance(), StopReasonCode::STOP_REASON_YIELD_SIGN,
-        wait_for_obstacle_ids, Getname(), frame, reference_line_info);
+    // 赛题四 U 型弯：让行标志不硬停（BuildStopDecision 会让车停在标志前，
+    // 与掉头大转向冲突、speed 优化无解），改成软限速过弯。
+    static constexpr double kYieldSignSpeedLimit = 3.0;  // m/s
+    static constexpr double kLimitStartBuffer = 2.0;     // before sign, m
+    static constexpr double kLimitEndBuffer = 10.0;      // past sign, m
+    reference_line_info->mutable_reference_line()->AddSpeedLimit(
+        yield_sign_overlap.start_s - kLimitStartBuffer,
+        yield_sign_overlap.end_s + kLimitEndBuffer, kYieldSignSpeedLimit);
   }
 }
 
