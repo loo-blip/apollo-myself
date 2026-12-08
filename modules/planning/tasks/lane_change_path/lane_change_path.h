@@ -83,6 +83,30 @@ class LaneChangePath : public PathGeneration {
    */
   bool IsClearToChangeLane(ReferenceLineInfo* reference_line_info);
   /**
+   * @brief xh_2026: 中间车道停留期内本车道是否有车快速逼近
+   */
+  bool XhEgoLaneThreat();
+  /**
+   * @brief xh_2026: 记录变道成功瞬间的位置，用于锁定距离门槛
+   */
+  void XhMarkSuccessLockStart();
+  /**
+   * @brief xh_2026: 成功后是否已沿中间车道走满配置的最小距离
+   */
+  bool XhSuccessLockDistanceDone() const;
+  /**
+   * @brief xh_2026: 进入「变道完成确认」状态（id 已变，等横向收敛）
+   */
+  void XhBeginConfirm(double now);
+  /**
+   * @brief xh_2026: 每帧推进「变道完成确认」；横向收敛后才开始计停留时间
+   */
+  void XhTryConfirm(double now);
+  /**
+   * @brief xh_2026: 清空确认状态（开始新的变道时调用）
+   */
+  void XhResetConfirm();
+  /**
    * @brief Update Planning context lane change status
    */
   void UpdateStatus(double timestamp, ChangeLaneStatus::Status status_code,
@@ -102,6 +126,23 @@ class LaneChangePath : public PathGeneration {
   LaneChangePathConfig config_;
   bool is_clear_to_change_lane_ = false;
   bool is_exist_lane_change_start_position_ = false;
+  // xh_2026: 变道成功后的锁定期内为真；此时不再重新规划变道路径。
+  bool is_lane_change_locked_ = false;
+  double xh_success_lock_start_x_ = 0.0;
+  double xh_success_lock_start_y_ = 0.0;
+  bool xh_has_success_lock_start_ = false;
+  // xh_2026: 「变道完成确认」状态机（对齐"车道保持→准备→执行中→完成确认"）
+  // pending=车道 id 已变但车还在横移；done=横向已收敛，可以开始计停留时间。
+  bool xh_confirm_pending_ = false;
+  bool xh_confirm_done_ = false;
+  double xh_confirm_time_ = 0.0;
+  double xh_pending_since_ = 0.0;
+  double xh_stable_since_ = 0.0;
+  double xh_prev_l_ = 0.0;
+  double xh_prev_l_time_ = 0.0;
+  bool xh_has_prev_l_ = false;
+  // 同一帧内本任务会被 ego/变道两条参考线各调一次，确认判定只算一次
+  int xh_last_confirm_seq_ = -1;
   common::math::Vec2d lane_change_start_xy_;
 };
 

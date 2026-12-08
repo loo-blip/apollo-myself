@@ -14,4 +14,7 @@ message LaneChangePathConfig {
   optional double change_lane_success_freeze_time = 4;
   // The distance of lane-change preparation on current lane.
   optional double lane_change_prepare_length = 5;
+  // xh_2026: 变道成功后，除冻结时间外还要求沿中间车道行驶的最小距离。
+  // 不配置时为 0，等同只按时间锁定，不影响其他赛题。
+  optional double change_lane_success_freeze_distance = 6;
 }

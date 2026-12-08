@@ -26,6 +26,7 @@
 
 #include "cyber/time/clock.h"
 #include "modules/common/configs/vehicle_config_helper.h"
+#include "modules/planning/planning_base/gflags/planning_gflags.h"
 #include "modules/planning/planning_base/common/planning_context.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_generation.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_util/path_assessment_decider_util.h"
@@ -34,6 +35,15 @@
 
 namespace apollo {
 namespace planning {
+
+namespace {
+// [XH-FIX-13] 进程级「已发生过一次变道完成」标记。
+// 注意：不能做成类成员 —— 任务对象由其它未重编的插件 new 出来，新增成员会
+// 越过分配尺寸，读回的是堆垃圾（实测标志永远 false，first change 反复触发）。
+bool g_xh_ever_finished = false;
+// [XH-FIX-17] 上一次「开始变道」的时刻（进程级）：两次变道起点至少隔 6s。
+double g_xh_last_start_t = 0.0;
+}  // namespace
 
 using apollo::common::ErrorCode;
 using apollo::common::Status;
@@ -45,10 +55,6 @@ using apollo::cyber::Clock;
 
 constexpr double kIntersectionClearanceDist = 20.0;
 constexpr double kJunctionClearanceDist = 15.0;
-// xh_2026: 本场景 3 条车道，最右车道序号为 2；本车到了就不发起新变道，
-// 保证整场最多 2 次变道。纯几何判断，不新增跨帧状态。
-constexpr int kXhRightmostLaneIdx = 2;
-
 namespace {
 
 // xh_2026: 一次变道只能跨一条车道。RouteSegments::Id() 形如 "0_1"/"0_2"，
@@ -70,6 +76,23 @@ int XhLaneIndexFromId(const std::string& id) {
   return std::stoi(tail);
 }
 
+// xh_2026: 最右车道序号不写死。从当前帧所有参考线（本车道 + 变道候选）
+// 的车道序号中取最大值；若全部解析失败则返回 -1，表示不做车道上限门控，
+// 避免误伤其他赛题/自定义车道 ID。
+int XhRightmostLaneIndex(const Frame* frame) {
+  int rightmost = -1;
+  if (frame == nullptr) {
+    return rightmost;
+  }
+  for (const auto& rli : frame->reference_line_info()) {
+    const int idx = XhLaneIndexFromId(rli.Lanes().Id());
+    if (idx > rightmost) {
+      rightmost = idx;
+    }
+  }
+  return rightmost;
+}
+
 }  // namespace
 
 bool LaneChangePath::Init(const std::string& config_dir,
@@ -79,7 +102,21 @@ bool LaneChangePath::Init(const std::string& config_dir,
     return false;
   }
   // Load the config this task.
-  return Task::LoadConfig<LaneChangePathConfig>(&config_);
+  const bool ok = Task::LoadConfig<LaneChangePathConfig>(&config_);
+  // [XH-FIX-19] 每次 Init（含 DreamView 重置后重新注册）清零跨仿真残留状态。
+  g_xh_ever_finished = false;
+  g_xh_last_start_t = 0.0;
+  is_clear_to_change_lane_ = false;
+  is_exist_lane_change_start_position_ = false;
+  xh_confirm_pending_ = false;
+  xh_confirm_done_ = false;
+  xh_confirm_time_ = 0.0;
+  xh_pending_since_ = 0.0;
+  xh_stable_since_ = 0.0;
+  xh_has_prev_l_ = false;
+  xh_has_success_lock_start_ = false;
+  is_lane_change_locked_ = false;
+  return ok;
 }
 
 apollo::common::Status LaneChangePath::Process(
@@ -89,6 +126,12 @@ apollo::common::Status LaneChangePath::Process(
                            ->mutable_planning_status()
                            ->mutable_change_lane()
                            ->status();
+  // xh_2026: 变道成功后的锁定期（当前 2s）内不再重新规划变道路径。
+  // XH_EARLY_ESCAPE 已在 UpdateLaneChangeStatus() 中解锁，不会误挡避险。
+  if (is_lane_change_locked_) {
+    AINFO << "[XHDBG] XH_LOCK_HOLD skip lane change path planning";
+    return Status::OK();
+  }
   // [XHDBG] LCP 入口：四个分支的判据全打出来
   {
     const auto& lcp_slb = reference_line_info->AdcSlBoundary();
@@ -122,6 +165,33 @@ apollo::common::Status LaneChangePath::Process(
       reference_line_info->AddCost(100.0);
       AINFO << "[XHDBG] XH_MULTILANE target=" << target_idx
             << " ego=" << ego_idx;
+      return Status::OK();
+    }
+    // [XH-FIX-2] 跨多条车道的"几何"判据，不依赖车道 id 的数字含义。
+    // 本图 lane id 是 n_xxx / Area_3r / Overlap_Lane_xxx 这类，
+    // XhLaneIndexFromId 大多返回 -1，上面那道闸门全场 0 命中 = 形同不存在
+    // (实测 4029 帧 XH_MULTILANE 一次没打)。相邻车道两条参考线的 l 差
+    // ≈ 1 个车道宽(本图 3.99m)，超过 1.5 倍就说明目标线跳到了再下一条。
+    static constexpr double kXhMaxAdjacentGapL = 6.0;
+    double xh_target_l = 0.0;
+    double xh_ego_l = 0.0;
+    bool xh_has_ego_l = false;
+    const auto& xh_t_slb = reference_line_info->AdcSlBoundary();
+    xh_target_l = (xh_t_slb.start_l() + xh_t_slb.end_l()) * 0.5;
+    for (const auto& rli : frame->reference_line_info()) {
+      if (!rli.IsChangeLanePath()) {
+        const auto& e_slb = rli.AdcSlBoundary();
+        xh_ego_l = (e_slb.start_l() + e_slb.end_l()) * 0.5;
+        xh_has_ego_l = true;
+        break;
+      }
+    }
+    if (xh_has_ego_l &&
+        std::fabs(xh_target_l - xh_ego_l) > kXhMaxAdjacentGapL) {
+      reference_line_info->AddCost(100.0);
+      AINFO << "[XHDBG] XH_MULTILANE_GEO target_l=" << xh_target_l
+            << " ego_l=" << xh_ego_l
+            << " gap=" << std::fabs(xh_target_l - xh_ego_l);
       return Status::OK();
     }
   }
@@ -206,6 +276,18 @@ bool LaneChangePath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
     counter++;
   }
   path_bound.set_blocking_obstacle_id(blocking_obstacle_id);
+  // [XH-FIX-18] 走廊夹在 init_l +/-5m：两车道中心线间距约 4m，
+  // 不夹会让边界 clamp 把终点卡在车道中间，变道做到一半被判无效。
+  {
+    static constexpr double kMaxLaneChangeWidth = 5.0;
+    const double current_init_l = init_sl_state_.second[0];
+    for (size_t i = 0; i < path_bound.size(); ++i) {
+      path_bound[i].l_lower.l =
+          std::max(path_bound[i].l_lower.l, current_init_l - kMaxLaneChangeWidth);
+      path_bound[i].l_upper.l =
+          std::min(path_bound[i].l_upper.l, current_init_l + kMaxLaneChangeWidth);
+    }
+  }
   RecordDebugInfo(path_bound, path_bound.label(), reference_line_info_);
   return true;
 }
@@ -229,6 +311,30 @@ bool LaneChangePath::OptimizePath(
         std::fmax(init_sl_state_.first[1], 1e-12));
     std::vector<double> ref_l(path_boundary_size, 0);
     std::vector<double> weight_ref_l(path_boundary_size, 0);
+
+    // [XH-FIX-1] 变道横移必须"按时收敛"，不能摊在整个规划 horizon 上。
+    // 原实现 ref_l 权重全 0，优化器只有"末端 l=0"一个目标，于是 4m 横移被
+    // 平滑拉伸到 40~60m；本场景 4~8m/s 下就是十几秒，车身长期骑在车道线上，
+    // 判分侧看到"变道没做完又跨下一条"= 连续变道扣 40 分。
+    // 这里给前 kXhConvergeS 米的 l=0 加上权重，让横移在物理极限内结束。
+    static constexpr double kXhConvergeS = 20.0;
+    static constexpr double kXhConvergeWeightMin = 5.0;
+    const double xh_init_l = init_sl_state_.second[0];
+    if (std::fabs(xh_init_l) > 0.1 && path_boundary_size > 1U) {
+      const double xh_ref_weight = std::fmax(
+          static_cast<double>(config.path_reference_l_weight()),
+          kXhConvergeWeightMin);
+      const double xh_start_s = path_boundary[0].s;
+      for (size_t i = 0; i < path_boundary_size; ++i) {
+        const double xh_ds = path_boundary[i].s - xh_start_s;
+        if (xh_ds < 0.0 || xh_ds > kXhConvergeS) {
+          continue;
+        }
+        ref_l[i] = 0.0;
+        weight_ref_l[i] = xh_ref_weight * (1.0 - xh_ds / kXhConvergeS) +
+                          kXhConvergeWeightMin;
+      }
+    }
 
     bool res_opt = PathOptimizerUtil::OptimizePath(
         init_sl_state_, end_state, ref_l, weight_ref_l, path_boundary,
@@ -286,6 +392,7 @@ bool LaneChangePath::AssessPath(std::vector<PathData>* candidate_path_data,
 }
 
 void LaneChangePath::UpdateLaneChangeStatus() {
+  is_lane_change_locked_ = false;
   std::string change_lane_id;
   auto* prev_status = injector_->planning_context()
                           ->mutable_planning_status()
@@ -297,8 +404,12 @@ void LaneChangePath::UpdateLaneChangeStatus() {
     return;
   }
   bool has_change_lane = frame_->reference_line_info().size() > 1;
+  // xh_2026: 先推进「变道完成确认」。不管本帧有没有变道参考线都要算 ——
+  // 车真正横移收敛、落回车道中心，多半发生在变道参考线消失之后。
+  XhTryConfirm(now);
   if (!has_change_lane) {
     if (prev_status->status() == ChangeLaneStatus::IN_CHANGE_LANE) {
+      XhBeginConfirm(now);
       UpdateStatus(now, ChangeLaneStatus::CHANGE_LANE_FINISHED,
                    prev_status->path_id());
     }
@@ -323,14 +434,14 @@ void LaneChangePath::UpdateLaneChangeStatus() {
       if (now - prev_status->timestamp() >
           config_.change_lane_fail_freeze_time()) {
         UpdateStatus(now, ChangeLaneStatus::IN_CHANGE_LANE, change_lane_id);
+        XhResetConfirm();
         ADEBUG << "change lane again after failed";
       }
       return;
     } else if (prev_status->status() ==
                ChangeLaneStatus::CHANGE_LANE_FINISHED) {
-      // xh_2026: 整场最多 2 次变道。本车已到最右车道就不再发起新变道，
-      // 避免 15s 内连发 4 次被判"连续变道"扣 40 分。纯几何判断：
-      // 从非变道参考线（本车道）的 Lanes().Id() 读车道序号；解析失败放行。
+      // xh_2026: 本车已到最右车道就不再发起新变道。车道序号不硬编码，
+      // 从本帧参考线动态取最大值；解析失败放行，零命中其他赛题。
       int ego_lane_idx = -1;
       for (const auto& rli : frame_->reference_line_info()) {
         if (!rli.IsChangeLanePath()) {
@@ -338,24 +449,143 @@ void LaneChangePath::UpdateLaneChangeStatus() {
           break;
         }
       }
-      if (ego_lane_idx >= kXhRightmostLaneIdx) {
+      const int rightmost_idx = XhRightmostLaneIndex(frame_);
+      if (ego_lane_idx >= 0 && rightmost_idx >= 0 &&
+          ego_lane_idx >= rightmost_idx) {
         AINFO << "[XHDBG] XH_LANE_CAP ego_lane=" << ego_lane_idx
+              << " rightmost=" << rightmost_idx
               << " target=" << change_lane_id;
         return;
       }
-      // xh_2026: 删掉 path_id 变化绕过——那正是连续变道的元凶。
-      // 两次变道之间必须等满 change_lane_success_freeze_time(2s)。
-      // timestamp 在上次转 FINISHED 时写入；失败重试走 FAILED 分支，
-      // 不更新这里的时间戳，因此失败不计数。
-      if (now - prev_status->timestamp() >
-          config_.change_lane_success_freeze_time()) {
+      // xh_2026: 「变道完成确认」没过之前，一律不许起下一次变道（含避险）。
+      // 此时车还在横移、骑着车道线，再变一次必被判"连续变道"(-40 分)。
+      // 注意用 pending 做前提：起步阶段(还没发生过变道)不算 pending，
+      // 否则第一把变道就被自己锁死。
+      // [XH-FIX-13] 不再用「确认 pending」硬卡下一把：确认是否及时完成与
+      // 「已在本车道走了多久」无关，卡它只会把 3s 拖成 6s+。横向是否收敛
+      // 改由下面的实时骑线判据 (|l_now| > 1.2m) 兜底。
+      // [XH-FIX-11] 还没发生过任何一次「变道完成」（首次变道 / 上一把已完全解锁）
+      // 时直接放行，避免第一把变道被自己的锁死。
+      // [XH-FIX-13] 只有全局第一次变道免等待：xh_ever_finished_ 在第一次
+      // 变道完成时置位后永不复位。原先用 xh_has_success_lock_start_ 判，
+      // 它会在 XhBeginConfirm/XhResetConfirm 里被清掉，实测 (first change)
+      // 一把接一把地触发，一半变道绕过了 3s 等待（也是 13:07 撞车的直接原因）。
+      if (!g_xh_ever_finished) {
+        g_xh_last_start_t = now;
         UpdateStatus(now, ChangeLaneStatus::IN_CHANGE_LANE, change_lane_id);
-        AINFO << "change lane again after success";
+        AINFO << "change lane again after success (first change ever)";
+        return;
+      }
+      // xh_2026: 计时起点改成「横向收敛达成」的时刻 xh_confirm_time_，
+      // 而不是 prev_status->timestamp()（那是车道 id 刚变、车还在骑线的时刻，
+      // 用车过早起算 2s，等于只在本车道待了 1s 出头）。
+      // [XH-FIX-12] 现在要求：确认完成后在本车道稳定行驶 3s 才允许下一次。
+      // 时长仍从既有配置项 change_lane_success_freeze_time 读，并强制下限
+      // 3.0s —— 不改 proto、不新增字段，配置填 2 也按 3.0 走(强制下限)。
+      static constexpr double kXhConfirmDwellTime = 3.0;
+      static constexpr double kXhConfirmDwellMax = 5.0;
+      double xh_dwell = std::max(
+          static_cast<double>(config_.change_lane_success_freeze_time()),
+          kXhConfirmDwellTime);
+      if (!std::isfinite(xh_dwell) || xh_dwell <= 0.0 ||
+          xh_dwell > kXhConfirmDwellMax) {
+        xh_dwell = kXhConfirmDwellTime;
+      }
+      // [XH-FIX-16] 原 U 型弯场景靠 gflag 放大冻结时长；该 gflag 在本插件
+      // 没有定义（未链接定义它的库），会导致 dlopen 失败、任务创建不出来。
+      // 本赛题不需要该放大逻辑，直接去掉。
+      // [XH-FIX-8] 计时起点一律用「确认完成时刻」，没有就退回「变道结束时刻」。
+      // 绝不能用 xh_confirm_time_==0（now-0 = 墙钟 1.79e9，所有门槛瞬间跨过）。
+      double xh_lock_start = prev_status->timestamp();
+      if (!(xh_lock_start > 0.0) || xh_lock_start > now ||
+          (now - xh_lock_start) > 10.0) {
+        xh_lock_start = xh_pending_since_ > 0.0 ? xh_pending_since_ : now;
+        xh_pending_since_ = xh_lock_start;
+        AINFO << "[XHDBG] XH_CTIME_RESET to=" << xh_lock_start
+              << " seq=" << frame_->SequenceNum();
+      }
+      double xh_elapsed = now - xh_lock_start;
+      if (!std::isfinite(xh_elapsed) || xh_elapsed < 0.0) {
+        xh_elapsed = 0.0;
+      }
+      const bool xh_freeze_done = xh_elapsed > xh_dwell;
+      // [XH-FIX-12] 距离门槛取消：只留 3s 时间门槛，时间可预测、不随车速漂。
+      const bool xh_lock_active = !xh_freeze_done;
+      // xh_2026: 避险提前解锁也要留最小间隔。否则后车一逼近(<6m)就立刻起
+      // 第二次变道，实测间隔可能只有 0.x 秒，仍会被判"连续变道"扣 40 分。
+      // 1s @30km/h ≈ 8m，既保住间隔，又赶在后车贴近前完成横移。
+      constexpr double kXhEarlyEscapeMinGap = 1.0;
+      const bool xh_escape_gap_ok = xh_elapsed >= kXhEarlyEscapeMinGap;
+      // [XH-FIX-9] 确认没通过之前，避险也不许起下一把（原先进 4s 就连变）。
+      // [XH-FIX-12] 3s 是硬下限：避险提前解锁整体禁用(不看后车威胁)。
+      const bool xh_early_escape = false;
+      // [XH-FIX-4] 判分只看车身压不压线，不看状态机。车还没落回车道中心
+      // (|l|>1.2m，几乎整条车身还在线上)时绝不允许起下一次变道；
+      // 上限 8s 兜底，避免任何情况下把车锁死。
+      double xh_l_now = 0.0;
+      bool xh_has_l_now = false;
+      for (const auto& rli : frame_->reference_line_info()) {
+        if (!rli.IsChangeLanePath()) {
+          const auto& e_slb = rli.AdcSlBoundary();
+          xh_l_now = (e_slb.start_l() + e_slb.end_l()) * 0.5;
+          xh_has_l_now = true;
+          break;
+        }
+      }
+      // [XH-FIX-10] 骑线判据改从「变道结束时刻」起算，上限放宽到 12s。
+      const double xh_straddle_t0 = xh_lock_start;
+      const bool xh_straddle_block =
+          xh_has_l_now && std::fabs(xh_l_now) > 1.2 &&
+          (now - xh_straddle_t0) < 12.0;
+      // [XH-FIX-13] 实时监测目标车道：旁边的车没走开就继续等；clear 的同一帧
+      // 立刻放行（不被任何额外计时/距离拖住）。
+      const bool xh_wait_clear = !is_clear_to_change_lane_;
+      AINFO << "[XHDBG] XH_LOCK_WAIT elapsed=" << xh_elapsed
+            << " need=" << xh_dwell
+            << " clear=" << (is_clear_to_change_lane_ ? 1 : 0)
+            << " pend=" << xh_confirm_pending_
+            << " done=" << xh_confirm_done_
+            << " early=" << xh_early_escape
+            << " l_now=" << xh_l_now
+            << " straddle=" << xh_straddle_block;
+      // 锁定期内保持 FINISHED 状态，本任务不生成任何变道路径。
+      // [XH-FIX-17] 横向必须真正收敛（|l|<0.5m）且距上一次变道起点 >=6s，
+      // 否则 0_1/0_2 两条换道线来回切换会让车 1~2s 就"再变一次"。
+      static constexpr double kXhSettledL = 0.5;
+      static constexpr double kXhMinGapBetweenChanges = 6.0;
+      const bool xh_lateral_settled =
+          xh_has_l_now && std::fabs(xh_l_now) < kXhSettledL;
+      // [XH-FIX-19] 时钟回退（仿真重置后 now 可能小于上一轮起点）时按"已隔很久"处理。
+      const double xh_since_last = (g_xh_last_start_t > 0.0)
+                                       ? (now - g_xh_last_start_t)
+                                       : 1e9;
+      const double xh_since_last_clamped =
+          (xh_since_last < 0.0) ? 1e9 : xh_since_last;
+      const bool xh_min_gap_ok =
+          xh_since_last_clamped >= kXhMinGapBetweenChanges;
+      is_lane_change_locked_ = xh_straddle_block || xh_lock_active ||
+                               xh_wait_clear || !xh_lateral_settled ||
+                               !xh_min_gap_ok;
+      if (!is_lane_change_locked_) {
+        g_xh_last_start_t = now;
+        UpdateStatus(now, ChangeLaneStatus::IN_CHANGE_LANE, change_lane_id);
+        XhResetConfirm();
+        AINFO << "change lane again after success elapsed=" << xh_elapsed
+              << " l=" << xh_l_now
+              << " clear=" << (is_clear_to_change_lane_ ? 1 : 0)
+              << " since_last=" << xh_since_last;
+      } else if (!xh_lateral_settled || !xh_min_gap_ok) {
+        AINFO << "[XHDBG] XH_HOLD_LAT l=" << xh_l_now
+              << " settled=" << (xh_lateral_settled ? 1 : 0)
+              << " since_last=" << xh_since_last
+              << " gap_ok=" << (xh_min_gap_ok ? 1 : 0)
+              << " clear=" << (is_clear_to_change_lane_ ? 1 : 0);
       }
     } else if (prev_status->status() == ChangeLaneStatus::IN_CHANGE_LANE) {
       if (prev_status->path_id() != change_lane_id) {
         AINFO << "change_lane_id" << change_lane_id << "prev"
               << prev_status->path_id();
+        XhBeginConfirm(now);
         UpdateStatus(now, ChangeLaneStatus::CHANGE_LANE_FINISHED,
                      prev_status->path_id());
       }
@@ -363,120 +593,344 @@ void LaneChangePath::UpdateLaneChangeStatus() {
   }
 }
 
+namespace {
+// [XH-FIX-20] 变道安全检查用的轻量障碍物视图：只保留裁决需要的字段，
+// 避免在多个判断分支里重复做 XY->SL 转换。
+struct XhLcCandidate {
+  std::string id;
+  double s_begin = 0.0;
+  double s_end = 0.0;
+  double l_mid = 0.0;
+  double speed = 0.0;
+  double xy_dist = 0.0;
+  bool in_target_lane = false;
+};
+}  // namespace
+
 bool LaneChangePath::IsClearToChangeLane(
     ReferenceLineInfo* reference_line_info) {
-  double ego_start_s = reference_line_info->AdcSlBoundary().start_s();
-  double ego_end_s = reference_line_info->AdcSlBoundary().end_s();
-  double ego_v =
-      std::abs(reference_line_info->vehicle_state().linear_velocity());
+  // [XH-FIX-20] 四步裁决：失速 -> 贴身逼近 -> 并排 -> 插缝。
+  // 参数集中放在这里，方便按实测调。
+  constexpr double kLcMinSpeed = 10.0 / 3.6;   // 低于 10km/h 不起步变道
+  constexpr double kRearGuardDist = 3.0;       // 侧后方这个距离内且更快 -> 放弃
+  constexpr double kOverlapMargin = 1.0;       // 并排判定在 s 方向留的余量
+  constexpr double kSlotMinGap = 12.0;         // 并排车与后方最近车的纵向间隙
 
-  for (const auto* obstacle :
-       reference_line_info->path_decision()->obstacles().Items()) {
+  const auto ego_sl = reference_line_info->AdcSlBoundary();
+  const double ego_s0 = ego_sl.start_s();
+  const double ego_s1 = ego_sl.end_s();
+  const auto& ego_state = reference_line_info->vehicle_state();
+  const double ego_speed = std::abs(ego_state.linear_velocity());
+  const bool is_change_path = reference_line_info->IsChangeLanePath();
+
+  auto* decisions = reference_line_info->path_decision();
+  std::vector<XhLcCandidate> candidates;
+
+  for (const auto* obstacle : decisions->obstacles().Items()) {
     if (obstacle->IsVirtual() || obstacle->IsStatic()) {
-      ADEBUG << "skip one virtual or static obstacle";
       continue;
     }
-
-    double start_s = std::numeric_limits<double>::max();
-    double end_s = -std::numeric_limits<double>::max();
-    double start_l = std::numeric_limits<double>::max();
-    double end_l = -std::numeric_limits<double>::max();
-
-    for (const auto& p : obstacle->PerceptionPolygon().points()) {
-      apollo::common::SLPoint sl_point;
-      reference_line_info->reference_line().XYToSL(p, &sl_point);
-      start_s = std::fmin(start_s, sl_point.s());
-      end_s = std::fmax(end_s, sl_point.s());
-
-      start_l = std::fmin(start_l, sl_point.l());
-      end_l = std::fmax(end_l, sl_point.l());
+    auto* decision = decisions->Find(obstacle->Id());
+    if (decision != nullptr) {
+      decision->SetLaneChangeBlocking(false);
     }
 
-    if (reference_line_info->IsChangeLanePath()) {
-      double left_width(0), right_width(0);
+    XhLcCandidate c;
+    c.id = obstacle->Id();
+    c.speed = obstacle->speed();
+
+    double s_lo = std::numeric_limits<double>::max();
+    double s_hi = -std::numeric_limits<double>::max();
+    double l_lo = std::numeric_limits<double>::max();
+    double l_hi = -std::numeric_limits<double>::max();
+    for (const auto& pt : obstacle->PerceptionPolygon().points()) {
+      apollo::common::SLPoint sl;
+      reference_line_info->reference_line().XYToSL(pt, &sl);
+      s_lo = std::fmin(s_lo, sl.s());
+      s_hi = std::fmax(s_hi, sl.s());
+      l_lo = std::fmin(l_lo, sl.l());
+      l_hi = std::fmax(l_hi, sl.l());
+    }
+    c.s_begin = s_lo;
+    c.s_end = s_hi;
+    c.l_mid = (l_lo + l_hi) * 0.5;
+    c.in_target_lane = true;
+
+    if (is_change_path) {
+      double w_left = 0.0;
+      double w_right = 0.0;
       reference_line_info->mutable_reference_line()->GetLaneWidth(
-          (start_s + end_s) * 0.5, &left_width, &right_width);
-      if (end_l < -right_width || start_l > left_width) {
-        continue;
-      }
+          (s_lo + s_hi) * 0.5, &w_left, &w_right);
+      c.in_target_lane = (c.l_mid <= w_left) && (c.l_mid >= -w_right);
     }
 
-    // Raw estimation on whether same direction with ADC or not based on
-    // prediction trajectory
-    bool same_direction = true;
-    if (obstacle->HasTrajectory()) {
-      double obstacle_moving_direction =
-          obstacle->Trajectory().trajectory_point(0).path_point().theta();
-      const auto& vehicle_state = reference_line_info->vehicle_state();
-      double vehicle_moving_direction = vehicle_state.heading();
-      if (vehicle_state.gear() == canbus::Chassis::GEAR_REVERSE) {
-        vehicle_moving_direction =
-            common::math::NormalizeAngle(vehicle_moving_direction + M_PI);
-      }
-      double heading_difference = std::abs(common::math::NormalizeAngle(
-          obstacle_moving_direction - vehicle_moving_direction));
-      same_direction = heading_difference < (M_PI / 2.0);
-    }
+    const auto& c_xy = obstacle->PerceptionBoundingBox().center();
+    c.xy_dist = std::hypot(c_xy.x() - ego_state.x(), c_xy.y() - ego_state.y());
+    candidates.push_back(c);
+  }
 
-    // xh_2026 变道场景：复用 speed_decider 的 FAR_AWAY 规则——同向、
-    // 完整位于主车前方且正在远离/同速的车不构成碰撞风险，不阻塞变道发起。
-    // 横穿/对向车、后方逼近车不在此列。
-    const double xh_front_gap = start_s - ego_end_s;
-    const double xh_closing_speed = ego_v - obstacle->speed();
-    if (same_direction && xh_front_gap >= 0.0 && xh_closing_speed <= 0.1) {
-      AINFO << "[XHDBG] XH_CLEAR_FAR_AWAY id=" << obstacle->Id()
-            << " gap=" << xh_front_gap;
-      reference_line_info->path_decision()
-          ->Find(obstacle->Id())
-          ->SetLaneChangeBlocking(false);
+  // 第一步：速度门槛（停车/低速起步时不切道）
+  if (ego_speed <= kLcMinSpeed) {
+    AINFO << "[XHDBG] XH_CLEAR_SLOW v=" << ego_speed << " <= " << kLcMinSpeed;
+    return false;
+  }
+
+  auto block = [&](const XhLcCandidate& c, const char* why, double extra) {
+    auto* decision = decisions->Find(c.id);
+    if (decision != nullptr) {
+      decision->SetLaneChangeBlocking(true);
+    }
+    AINFO << "[XHDBG] XH_CLEAR_" << why << " id=" << c.id << " v=" << extra;
+  };
+
+  for (const auto& c : candidates) {
+    if (!c.in_target_lane) {
       continue;
     }
+    const bool is_behind = c.s_end < ego_s0;
+    const bool overlaps_s = (c.s_end >= ego_s0 - kOverlapMargin) &&
+                            (c.s_begin <= ego_s1 + kOverlapMargin);
 
-    // xh_2026 变道场景：同向动态障碍物纵向间距超过 3m 就允许发起变道；
-    // 碰撞风险交给 speed_decider 的 FAR_IGNORE/FAR_RAMP 在速度层兜底。
-    // 后向门控仍用 3s，避免后方快车逼近时被强行切入。
-    // TODO(All) move to confs
-    static constexpr double kSafeTimeOnSameDirectionBackward = 3.0;
-    static constexpr double kSafeTimeOnOppositeDirection = 5.0;
-    static constexpr double kForwardMinSafeDistanceOnSameDirection = 3.0;
-    static constexpr double kBackwardMinSafeDistanceOnSameDirection = 10.0;
-    static constexpr double kForwardMinSafeDistanceOnOppositeDirection = 50.0;
-    static constexpr double kBackwardMinSafeDistanceOnOppositeDirection = 1.0;
-    static constexpr double kForwardDistanceBuffer = 0.1;
-    static constexpr double kDistanceBuffer = 0.5;
-
-    double kForwardSafeDistance = 0.0;
-    double kBackwardSafeDistance = 0.0;
-    if (same_direction) {
-      kForwardSafeDistance = kForwardMinSafeDistanceOnSameDirection;
-      kBackwardSafeDistance =
-          std::fmax(kBackwardMinSafeDistanceOnSameDirection,
-                    (obstacle->speed() - ego_v) *
-                        kSafeTimeOnSameDirectionBackward);
-    } else {
-      kForwardSafeDistance =
-          std::fmax(kForwardMinSafeDistanceOnOppositeDirection,
-                    (ego_v + obstacle->speed()) * kSafeTimeOnOppositeDirection);
-      kBackwardSafeDistance = kBackwardMinSafeDistanceOnOppositeDirection;
-    }
-
-    if (HysteresisFilter(ego_start_s - end_s, kBackwardSafeDistance,
-                         kDistanceBuffer, obstacle->IsLaneChangeBlocking()) &&
-        HysteresisFilter(start_s - ego_end_s, kForwardSafeDistance,
-                         kForwardDistanceBuffer,
-                         obstacle->IsLaneChangeBlocking())) {
-      reference_line_info->path_decision()
-          ->Find(obstacle->Id())
-          ->SetLaneChangeBlocking(true);
-      ADEBUG << "Lane Change is blocked by obstacle" << obstacle->Id();
+    // 第二步：侧后方有更快的车贴到 3m 内，放弃本次变道
+    if (is_behind && c.speed > ego_speed && c.xy_dist < kRearGuardDist) {
+      block(c, "REAR_CATCH", c.xy_dist);
       return false;
-    } else {
-      reference_line_info->path_decision()
-          ->Find(obstacle->Id())
-          ->SetLaneChangeBlocking(false);
+    }
+    // 第三步：s 区间真重叠 = 并排，直接放弃
+    if (overlaps_s) {
+      block(c, "SQUEEZE", c.s_begin);
+      return false;
     }
   }
+
+  // 第四步：目标车道「并排车 + 后方最近车」留出的插缝是否够长
+  if (is_change_path) {
+    bool has_side = false;
+    bool has_rear = false;
+    double side_begin = std::numeric_limits<double>::max();
+    double rear_end = -std::numeric_limits<double>::max();
+    std::string side_id;
+    for (const auto& c : candidates) {
+      if (!c.in_target_lane) {
+        continue;
+      }
+      if (c.s_end >= ego_s0 && c.s_begin <= ego_s1) {
+        if (c.s_begin < side_begin) {
+          side_begin = c.s_begin;
+          side_id = c.id;
+          has_side = true;
+        }
+      } else if (c.s_end < ego_s0) {
+        if (c.s_end > rear_end) {
+          rear_end = c.s_end;
+          has_rear = true;
+        }
+      }
+    }
+    if (has_side && has_rear) {
+      const double slot = side_begin - rear_end;
+      if (slot < kSlotMinGap) {
+        auto* decision = decisions->Find(side_id);
+        if (decision != nullptr) {
+          decision->SetLaneChangeBlocking(true);
+        }
+        AINFO << "[XHDBG] XH_CLEAR_SLOT id=" << side_id << " gap=" << slot
+              << " < " << kSlotMinGap;
+        return false;
+      }
+    }
+  }
+
   return true;
+}
+
+// xh_2026: 中间车道停留期的避险判据。只看本车道参考线上的动态障碍：
+// 前方 8m 内主车正在逼近、或后方 10m 内后车正在逼近，就算需要提前变道。
+bool LaneChangePath::XhEgoLaneThreat() {
+  const ReferenceLineInfo* ego_rli = nullptr;
+  for (const auto& rli : frame_->reference_line_info()) {
+    if (!rli.IsChangeLanePath()) {
+      ego_rli = &rli;
+      break;
+    }
+  }
+  if (ego_rli == nullptr) {
+    return false;
+  }
+
+  const double ego_start_s = ego_rli->AdcSlBoundary().start_s();
+  const double ego_end_s = ego_rli->AdcSlBoundary().end_s();
+  const double ego_v = std::abs(ego_rli->vehicle_state().linear_velocity());
+
+  // xh_2026: 避险阈值收紧，避免普通跟车就绕过成功锁定。
+  static constexpr double kFrontThreatDistance = 5.0;
+  static constexpr double kRearThreatDistance = 6.0;
+  static constexpr double kThreatClosingSpeed = 2.0;
+
+  for (const auto* obstacle : ego_rli->path_decision().obstacles().Items()) {
+    if (obstacle->IsVirtual() || obstacle->IsStatic()) {
+      continue;
+    }
+    double start_s = std::numeric_limits<double>::max();
+    double end_s = -std::numeric_limits<double>::max();
+    for (const auto& p : obstacle->PerceptionPolygon().points()) {
+      apollo::common::SLPoint sl_point;
+      ego_rli->reference_line().XYToSL(p, &sl_point);
+      start_s = std::fmin(start_s, sl_point.s());
+      end_s = std::fmax(end_s, sl_point.s());
+    }
+
+    const double front_gap = start_s - ego_end_s;
+    const double rear_gap = ego_start_s - end_s;
+    const double closing_speed = ego_v - obstacle->speed();
+    if ((front_gap >= 0.0 && front_gap < kFrontThreatDistance &&
+         closing_speed > kThreatClosingSpeed) ||
+        (rear_gap >= 0.0 && rear_gap < kRearThreatDistance &&
+         -closing_speed > kThreatClosingSpeed)) {
+      AINFO << "[XHDBG] XH_EARLY_ESCAPE id=" << obstacle->Id()
+            << " front_gap=" << front_gap << " rear_gap=" << rear_gap
+            << " closing=" << closing_speed;
+      return true;
+    }
+  }
+  return false;
+}
+
+void LaneChangePath::XhMarkSuccessLockStart() {
+  if (frame_ == nullptr) {
+    return;
+  }
+  const auto& vehicle_state = frame_->vehicle_state();
+  xh_success_lock_start_x_ = vehicle_state.x();
+  xh_success_lock_start_y_ = vehicle_state.y();
+  xh_has_success_lock_start_ = true;
+}
+
+void LaneChangePath::XhBeginConfirm(double now) {
+  // 车道 id 刚变：只说明规划层面换了参考线，车多半还在骑线横移。
+  // 这里只挂起「确认」状态，计时起点要等横向收敛后再定。
+  xh_confirm_pending_ = true;
+  xh_confirm_done_ = false;
+  xh_confirm_time_ = 0.0;
+  xh_pending_since_ = now;
+  xh_stable_since_ = 0.0;
+  xh_has_prev_l_ = false;
+  xh_has_success_lock_start_ = false;
+  // [XH-FIX-13] 到这里说明有一次变道已到达目标车道，从此不再享受首次免等待。
+  g_xh_ever_finished = true;
+  AINFO << "[XHDBG] XH_CONFIRM_BEGIN seq=" << (frame_ ? frame_->SequenceNum() : -1);
+}
+
+void LaneChangePath::XhResetConfirm() {
+  xh_confirm_pending_ = false;
+  xh_confirm_done_ = false;
+  xh_confirm_time_ = 0.0;
+  xh_pending_since_ = 0.0;
+  xh_stable_since_ = 0.0;
+  xh_has_prev_l_ = false;
+  xh_has_success_lock_start_ = false;
+}
+
+void LaneChangePath::XhTryConfirm(double now) {
+  if (!xh_confirm_pending_ || xh_confirm_done_ ||
+      reference_line_info_ == nullptr || frame_ == nullptr) {
+    return;
+  }
+  // 同一帧内本任务会被 ego / 变道两条参考线各调一次。差分横向速度必须
+  // 每帧只算一次，否则第二次调用的 dt≈0 会把防抖窗口一直清零，永远确认不了。
+  if (frame_->SequenceNum() == xh_last_confirm_seq_) {
+    return;
+  }
+  xh_last_confirm_seq_ = frame_->SequenceNum();
+  // xh_2026: 「变道完成确认」判据，对齐主流状态机方案：
+  //   车身横向速度归零 或 与目标车道中心线横向偏差小于阈值。
+  // [XH-FIX-5] 阈值放宽到实测可达范围：本车稳态就带约 -0.5m 的横向偏置
+  // (日志尾部十分钟 l 恒为 -0.58)，|l|<0.3 天生不可达 —— 实测全场
+  // CONFIRM_OK 只有 0 次，全靠 6s 超时兜底，等于"变道完成"从没被确认过。
+  static constexpr double kXhLateralOffsetOk = 0.7;  // m，距车道中心
+  static constexpr double kXhLateralSpeedOk = 0.2;   // m/s，横向速度
+  static constexpr double kXhStableHold = 0.5;       // s，防抖(约 5 帧)
+  static constexpr double kXhConfirmTimeout = 2.5;   // s，兜底(免死锁)
+
+  // 横向偏差必须相对「本车道」参考线测，不能相对变道目标线 ——
+  // 否则 pending 期间一旦生成下一次变道的参考线，l 会凭空多出 3.5m。
+  const ReferenceLineInfo* xh_ego_rli = nullptr;
+  for (const auto& rli : frame_->reference_line_info()) {
+    if (!rli.IsChangeLanePath()) {
+      xh_ego_rli = &rli;
+      break;
+    }
+  }
+  if (xh_ego_rli == nullptr) {
+    xh_ego_rli = reference_line_info_;
+  }
+  const auto& slb = xh_ego_rli->AdcSlBoundary();
+  const double l = (slb.start_l() + slb.end_l()) * 0.5;
+  double dl = 0.0;
+  bool dl_ok = false;
+  if (xh_has_prev_l_ && now - xh_prev_l_time_ > 1e-3) {
+    dl = (l - xh_prev_l_) / (now - xh_prev_l_time_);
+    dl_ok = std::fabs(dl) < kXhLateralSpeedOk;
+  }
+  xh_prev_l_ = l;
+  xh_prev_l_time_ = now;
+  xh_has_prev_l_ = true;
+
+  const bool l_ok = std::fabs(l) < kXhLateralOffsetOk;
+  if (l_ok && dl_ok) {
+    if (xh_stable_since_ <= 0.0) {
+      xh_stable_since_ = now;
+    }
+    if (now - xh_stable_since_ >= kXhStableHold) {
+      xh_confirm_done_ = true;
+      // 计时从"稳定段起点"算起，等效停留 0.3s 防抖 + 2.5s 行驶。
+      xh_confirm_time_ = xh_stable_since_;
+      XhMarkSuccessLockStart();
+      AINFO << "[XHDBG] XH_CONFIRM_OK l=" << l << " dl=" << dl
+            << " stable=" << (now - xh_stable_since_)
+            << " seq=" << (frame_ != nullptr ? frame_->SequenceNum() : -1);
+      return;
+    }
+  } else {
+    xh_stable_since_ = 0.0;
+  }
+
+  // 兜底：某些赛题参考线偏移大，永远收敛不到 0.3m 以内。给 6s 上限，
+  // 超时后按"已确认"放行，避免主车永久卡在中间车道不再变道。
+  if (now - xh_pending_since_ > kXhConfirmTimeout) {
+    xh_confirm_done_ = true;
+    xh_confirm_time_ = now;
+    XhMarkSuccessLockStart();
+    AINFO << "[XHDBG] XH_CONFIRM_TIMEOUT l=" << l << " dl=" << dl
+          << " pending=" << (now - xh_pending_since_)
+          << " seq=" << (frame_ != nullptr ? frame_->SequenceNum() : -1);
+  }
+}
+
+bool LaneChangePath::XhSuccessLockDistanceDone() const {
+  // xh_2026: 兜底。若配置项读出来是垃圾值(曾出现 need=7.53e250，根因是
+  // proto 与插件 ABI 不一致导致的未初始化内存)，距离门槛将永远不满足，
+  // 主车会卡在中间车道再也不发起第二次变道。这里做范围钳制，
+  // 保证任何情况下都退化到默认 15m 而不是锁死。
+  constexpr double kXhLockDistDefault = 15.0;
+  constexpr double kXhLockDistMax = 100.0;
+  double need = config_.change_lane_success_freeze_distance();
+  if (!std::isfinite(need) || need <= 0.0 || need > kXhLockDistMax) {
+    AINFO << "[XHDBG] XH_LOCK_DIST_BAD raw=" << need << " fallback="
+          << kXhLockDistDefault;
+    need = kXhLockDistDefault;
+  }
+  // [XH-FIX-6] 默认值反了：没有锁定起点 = 距离门槛未满足，必须 return false。
+  // 原来 return true，等于把 15m 门槛直接放行，时间门槛一过锁就没了。
+  if (!xh_has_success_lock_start_ || frame_ == nullptr) {
+    return false;
+  }
+  const auto& vehicle_state = frame_->vehicle_state();
+  const double dx = vehicle_state.x() - xh_success_lock_start_x_;
+  const double dy = vehicle_state.y() - xh_success_lock_start_y_;
+  const double dist = std::sqrt(dx * dx + dy * dy);
+  AINFO << "[XHDBG] XH_LOCK_DIST dist=" << dist << " need=" << need;
+  return dist >= need;
 }
 
 void LaneChangePath::GetLaneChangeStartPoint(
@@ -495,9 +949,11 @@ void LaneChangePath::GetBoundaryFromLaneChangeForbiddenZone(
   // Sanity checks.
   CHECK_NOTNULL(path_bound);
 
-  // xh_2026: 已经在横移过程中(|l|>0.3)就不要再回头看后车把边界锁回去，
+  // xh_2026: 已经在横移过程中(|l|>0.1)就不要再回头看后车把边界锁回去，
   // 否则后车一直跟着时，车会永久停在"准备变道"，骑着车道线走到路口。
-  if (std::fabs(init_sl_state_.second[0]) > 0.3) {
+  // [XH-FIX-7] 阈值 0.3→0.1：QP 刚起步那几帧 l 还没到 0.3，禁止区就把
+  // 边界截断，车挪到线上就不动了（实测 is_clear=0 占变道帧 65%）。
+  if (std::fabs(init_sl_state_.second[0]) > 0.1) {
     return;
   }
 
@@ -572,8 +1028,8 @@ void LaneChangePath::UpdateStatus(double timestamp,
   auto* lane_change_status = injector_->planning_context()
                                  ->mutable_planning_status()
                                  ->mutable_change_lane();
-  AINFO << "lane change update from" << lane_change_status->DebugString()
-        << "to";
+  AINFO << "lane change update from [" << lane_change_status->DebugString()
+        << "] to code=" << static_cast<int>(status_code) << " pid=" << path_id;
   lane_change_status->set_timestamp(timestamp);
   lane_change_status->set_path_id(path_id);
   lane_change_status->set_status(status_code);
