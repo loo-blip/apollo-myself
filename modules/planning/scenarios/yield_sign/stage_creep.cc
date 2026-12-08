@@ -110,10 +110,7 @@ StageResult YieldSignStageCreep::Process(
   } else if (creep_wait_time >= 5.0) {
     t_buffer = 1.2;
   }
-  double t_cross = scenario_context->creep_t_cross;
-  if (t_cross <= 0.0) {
-    t_cross = 20.0 / std::max(planning_init_point.v(), 1.0);
-  }
+  double t_cross = 2.0;  // 横穿耗时固定 2.0s
   static constexpr double kPi = 3.141592653589793;
   double heading_diff =
       std::fabs(planning_init_point.path_point().theta() -
@@ -142,6 +139,7 @@ StageResult YieldSignStageCreep::Process(
     const double v_opp = obstacle->speed();
     const double d_safe = v_opp * (t_cross + t_buffer);
     const double obs_s = obstacle->PerceptionSLBoundary().start_s();
+    // 掉头阶段：对向车在正前方逼近(obs_s > adc_s)，只查前方。
     if (obs_s > adc_s && obs_s - adc_s <= d_safe) {
       should_wait = true;
       break;
@@ -177,13 +175,6 @@ StageResult YieldSignStageCreep::Process(
   if (result.HasError()) {
     AERROR << "YieldSignStageCreep planning error";
   }
-  // 更新横穿耗时：用当帧轨迹的 time duration。
-  const auto& traj = frame->reference_line_info().front().trajectory();
-  if (traj.size() >= 2) {
-    scenario_context->creep_t_cross =
-        traj.back().relative_time() - traj.front().relative_time();
-  }
-
   if (scenario_context->current_yield_sign_overlap_ids.empty()) {
     return FinishScenario();
   }

@@ -76,6 +76,12 @@ DEFINE_double(change_lane_success_freeze_time, 3,
               "Freeze time after a successful lane change before allowing the "
               "next one. U-turn scenario relaxes it to 15 to avoid oscillation "
               "when merging back into the traffic flow.");
+DEFINE_double(path_jerk_bound_min, 0.0,
+              "Minimum jerk bound for the path optimizer. U-turn scenario sets "
+              "it to 0.5 to relax the tight bound in the large-curvature turn.");
+DEFINE_double(path_lat_acc_bound_scale, 1.0,
+              "Scale factor for the path lateral acceleration bound. U-turn "
+              "scenario sets it to 3.0 to relax the bound in the sharp turn.");
 
 DEFINE_bool(enable_smooth_reference_line, true,
             "enable smooth the map reference line");

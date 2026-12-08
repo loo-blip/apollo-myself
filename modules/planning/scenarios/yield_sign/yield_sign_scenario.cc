@@ -93,6 +93,8 @@ bool YieldSignScenario::Exit(Frame* frame) {
   FLAGS_reference_line_stitch_error_tolerance = 0.1;
   FLAGS_obstacle_lat_buffer = 0.4;
   FLAGS_change_lane_success_freeze_time = 3;
+  FLAGS_path_jerk_bound_min = 0.0;
+  FLAGS_path_lat_acc_bound_scale = 1.0;
   injector_->planning_context()
       ->mutable_planning_status()
       ->mutable_yield_sign()
@@ -109,6 +111,10 @@ bool YieldSignScenario::Enter(Frame* frame) {
   FLAGS_obstacle_lat_buffer = 0.6;
   // 变道成功后冻结 15 秒，避免掉头汇入车流时反复变道（犹豫不决）。
   FLAGS_change_lane_success_freeze_time = 15;
+  // 放宽路径优化约束（只在本场景生效）：jerk 下限 0.5、横向加速度上限 3 倍，
+  // 掉头处参考线曲率大、物理极限太紧会导致路径 QP 无解挂 N 档。
+  FLAGS_path_jerk_bound_min = 0.5;
+  FLAGS_path_lat_acc_bound_scale = 3.0;
   // get first_encountered yield_sign
   const auto& reference_line_info = frame->reference_line_info().front();
   std::string current_yield_sign_overlap_id;

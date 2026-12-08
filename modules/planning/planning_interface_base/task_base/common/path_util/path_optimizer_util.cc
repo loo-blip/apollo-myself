@@ -409,9 +409,11 @@ void PathOptimizerUtil::CalculateAccBound(
     std::vector<std::pair<double, double>>* ddl_bounds) {
   const auto& veh_param =
       common::VehicleConfigHelper::GetConfig().vehicle_param();
+  // U型弯场景通过 FLAGS_path_lat_acc_bound_scale=3.0 放宽横向加速度上限，
+  // 其它场景默认 1.0 不变。掉头处参考线曲率大，物理极限太紧会导致 QP 无解。
   const double lat_acc_bound =
       std::tan(veh_param.max_steer_angle() / veh_param.steer_ratio()) /
-      veh_param.wheel_base();
+      veh_param.wheel_base() * FLAGS_path_lat_acc_bound_scale;
   size_t path_boundary_size = path_boundary.boundary().size();
   for (size_t i = 0; i < path_boundary_size; ++i) {
     double s = static_cast<double>(i) * path_boundary.delta_s() +

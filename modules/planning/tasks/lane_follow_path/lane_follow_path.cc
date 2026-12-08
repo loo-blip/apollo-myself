@@ -23,7 +23,7 @@
 #include <vector>
 
 #include "modules/common/configs/vehicle_config_helper.h"
-#include "modules/common_msgs/perception_msgs/perception_obstacle.pb.h"
+#include "modules/planning/planning_base/gflags/planning_gflags.h"
 #include "modules/planning/planning_base/common/util/print_debug_info.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_generation.h"
 #include "modules/planning/planning_interface_base/task_base/common/path_util/path_assessment_decider_util.h"
@@ -112,7 +112,7 @@ bool LaneFollowPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
     // 让 U 型弯掉头有更大横向空间走外圈，而不只限于车道 + buffer。
     // 并放宽道路边界容差，允许超出道路边界一点（压路肩走外圈）。
     const auto& reference_line = reference_line_info_->reference_line();
-    static constexpr double kRoadBoundaryTolerance = 0.5;
+    static constexpr double kRoadBoundaryTolerance = 1.0;  // 放宽到 1.0，掉头时给更多横向空间走外圈
     for (auto& bound_point : path_bound) {
       double road_left_width = 0.0;
       double road_right_width = 0.0;
@@ -152,7 +152,7 @@ bool LaneFollowPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
   if (!PathBoundsDeciderUtil::GetBoundaryFromStaticObstacles(
           *reference_line_info_, &obs_sl_polygons, init_sl_state_, &path_bound,
           &blocking_obstacle_id, &path_narrowest_width,
-          config_.force_left_nudge(), config_.nudge_by_space())) {
+          config_.force_left_nudge())) {
     const std::string msg =
         "Failed to decide fine tune the boundaries after "
         "taking into consideration all static obstacles.";
@@ -234,8 +234,10 @@ bool LaneFollowPath::OptimizePath(
       print_debug.AddPoint("ref_kappa", s, kappa);
     }
     print_debug.PrintToLog();
-    const double jerk_bound = PathOptimizerUtil::EstimateJerkBoundary(
-        std::fmax(init_sl_state_.first[1], 1e-12));
+    const double jerk_bound = std::max(
+        PathOptimizerUtil::EstimateJerkBoundary(
+            std::fmax(init_sl_state_.first[1], 1e-12)),
+        FLAGS_path_jerk_bound_min);  // U型弯场景设 0.5 放宽，其它场景默认 0 不变
     std::vector<double> ref_l(path_boundary_size, 0);
     std::vector<double> weight_ref_l(path_boundary_size, 0);
 
@@ -280,8 +282,7 @@ bool LaneFollowPath::AssessPath(std::vector<PathData>* candidate_path_data,
   RecordDebugInfo(curr_path_data, curr_path_data.path_label(),
                   reference_line_info_);
   if (!PathAssessmentDeciderUtil::IsValidRegularPath(*reference_line_info_,
-                                                     curr_path_data,
-                                                     config_.check_collision())) {
+                                                     curr_path_data)) {
     AINFO << "Lane follow path is invalid";
     return false;
   }

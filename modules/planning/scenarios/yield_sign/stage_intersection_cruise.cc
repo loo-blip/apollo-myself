@@ -68,15 +68,15 @@ StageResult YieldSignStageIntersectionCruise::Process(
   } else if (wait_time >= 5.0) {
     t_buffer = 1.2;
   }
-  double t_cross = scenario_context->cruise_t_cross;
-  if (t_cross <= 0.0) {
-    t_cross = 20.0 / std::max(planning_init_point.v(), 1.0);
-  }
+  double t_cross = 2.0;  // 横穿耗时固定 2.0s
 
   static constexpr double kPi = 3.141592653589793;
+  // 掉头在 CREEP 阶段已完成，进入 cruise 时车已转过 180°。若拿 cruise 起始航向
+  // 当基准，heading_diff≈0 → turned_45_deg 恒 false → 软限速不解除、停下观察不触发。
+  // 改成拿 CREEP 起始航向（掉头前）当基准，才能算出真实的掉头角度。
   double heading_diff =
       std::fabs(planning_init_point.path_point().theta() -
-                scenario_context->cruise_init_heading);
+                scenario_context->creep_init_heading);
   if (heading_diff > kPi) {
     heading_diff = 2.0 * kPi - heading_diff;
   }
@@ -100,7 +100,9 @@ StageResult YieldSignStageIntersectionCruise::Process(
     const double v_opp = obstacle->speed();
     const double d_safe = v_opp * (t_cross + t_buffer);
     const double obs_s = obstacle->PerceptionSLBoundary().start_s();
-    if (obs_s > adc_s && obs_s - adc_s <= d_safe) {
+    // 汇入阶段：只等"从后方追上来的对向车"(obs_s < adc_s)。它超过主车后(obs_s > adc_s)
+    // 就不等了，主车紧跟着它后面汇入。若用前后都查，会让主车等已超到前方的车、拉不开距离。
+    if (obs_s < adc_s && adc_s - obs_s <= d_safe) {
       should_wait = true;
       break;
     }
@@ -120,7 +122,7 @@ StageResult YieldSignStageIntersectionCruise::Process(
   }
 
   if (turned_45_deg && should_wait) {
-    // 车已摆正且对向车在前方：就地停下观察（不往前钻），等对向车过。
+    // 车已摆正且对向车在后方逼近：就地停下观察（不往前钻），等对向车过。
     std::vector<std::string> wait_for_obstacles;
     util::BuildStopDecision(
         "yield_cruise_wait", adc_s, 0.5,
@@ -128,15 +130,41 @@ StageResult YieldSignStageIntersectionCruise::Process(
         "yield_cruise", frame, &reference_line_info);
   }
 
+  // 汇入阶段：后车已超过(不在后方逼近)、且前方有刚超过的车 → 追它，紧跟汇入。
+  if (turned_45_deg && !should_wait) {
+    static constexpr double kFollowDistance = 20.0;  // 前车 20m 内才追
+    static constexpr double kFollowMargin = 0.5;     // 比前车略快，慢慢贴上去
+    double min_gap = kFollowDistance + 1.0;
+    double follow_speed = -1.0;
+    for (const auto* obstacle :
+         reference_line_info.path_decision()->obstacles().Items()) {
+      if (obstacle == nullptr || obstacle->IsVirtual()) {
+        continue;
+      }
+      const auto type = obstacle->Perception().type();
+      if (type != apollo::perception::PerceptionObstacle::UNKNOWN &&
+          type != apollo::perception::PerceptionObstacle::UNKNOWN_UNMOVABLE) {
+        continue;
+      }
+      if (obstacle->IsStatic()) {
+        continue;
+      }
+      const double obs_s = obstacle->PerceptionSLBoundary().start_s();
+      if (obs_s > adc_s && obs_s - adc_s <= kFollowDistance &&
+          obs_s - adc_s < min_gap) {
+        min_gap = obs_s - adc_s;
+        follow_speed = obstacle->speed();
+      }
+    }
+    if (follow_speed > 0.0) {
+      reference_line_info.mutable_reference_line()->AddSpeedLimit(
+          adc_s, adc_s + 30.0, follow_speed + kFollowMargin);
+    }
+  }
+
   StageResult result = ExecuteTaskOnReferenceLine(planning_init_point, frame);
   if (result.HasError()) {
     AERROR << "YieldSignStageIntersectionCruise plan error";
-  }
-  // 更新横穿耗时：用当帧轨迹的 time duration。
-  const auto& traj = reference_line_info.trajectory();
-  if (traj.size() >= 2) {
-    scenario_context->cruise_t_cross =
-        traj.back().relative_time() - traj.front().relative_time();
   }
 
   // 跳出条件：车前后都有动态车（说明已插进对向车流）再回 lane_follow。

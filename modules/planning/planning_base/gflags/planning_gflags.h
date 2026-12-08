@@ -40,6 +40,8 @@ DECLARE_double(look_forward_extend_distance);
 DECLARE_double(reference_line_stitch_overlap_distance);
 DECLARE_double(reference_line_stitch_error_tolerance);
 DECLARE_double(change_lane_success_freeze_time);
+DECLARE_double(path_jerk_bound_min);
+DECLARE_double(path_lat_acc_bound_scale);
 DECLARE_string(smoother_config_filename);
 DECLARE_bool(enable_smooth_reference_line);
 DECLARE_bool(enable_reference_line_provider_thread);
