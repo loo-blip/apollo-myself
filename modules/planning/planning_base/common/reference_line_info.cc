@@ -788,6 +788,40 @@ void ReferenceLineInfo::SetTurnSignalBasedOnLaneTurnType(
       break;
     }
   }
+
+  // Fallback for maps that carry no lane turn type (turn == NO_TURN) and model
+  // roundabouts as plain lanes (no junction overlap). Infer the turn signal
+  // from the reference-line heading change. For a counter-clockwise roundabout
+  // the entry/exit are right turns while the circle itself is a gentle left
+  // curve, so use a lower threshold for right turns and a higher one for left
+  // turns so the circle does not trigger a spurious left signal.
+  if (vehicle_signal->turn_signal() == VehicleSignal::TURN_NONE) {
+    const double look_forward =
+        std::min(FLAGS_turn_signal_distance, reference_line_.Length() - adc_s);
+    if (look_forward > 10.0) {
+      constexpr double kHeadingWindow = 15.0;        // meters
+      constexpr double kRightTurnThreshold = 0.60;   // rad (~34 deg)
+      constexpr double kLeftTurnThreshold = 1.00;    // rad (~57 deg)
+      for (double s = adc_s + 1.0;
+           s + kHeadingWindow <= adc_s + look_forward; s += 1.0) {
+        const double h1 = reference_line_.GetReferencePoint(s).heading();
+        const double h2 =
+            reference_line_.GetReferencePoint(s + kHeadingWindow).heading();
+        const double dh = common::math::AngleDiff(h1, h2);
+        if (dh < -kRightTurnThreshold) {
+          vehicle_signal->set_turn_signal(VehicleSignal::TURN_RIGHT);
+          AINFO << "Set turn signal to right, heading change " << dh
+                << " over " << kHeadingWindow << "m at s=" << s;
+          break;
+        } else if (dh > kLeftTurnThreshold) {
+          vehicle_signal->set_turn_signal(VehicleSignal::TURN_LEFT);
+          AINFO << "Set turn signal to left, heading change " << dh
+                << " over " << kHeadingWindow << "m at s=" << s;
+          break;
+        }
+      }
+    }
+  }
 }
 
 void ReferenceLineInfo::SetTurnSignal(
