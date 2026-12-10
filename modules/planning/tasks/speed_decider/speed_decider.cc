@@ -278,6 +278,16 @@ Status SpeedDecider::MakeObjectDecision(
                                                       stop_decision);
           }
         } else if (obstacle->IsStatic()) {
+          // If the path decider already chose to nudge around this static
+          // obstacle (lateral nudge), the path goes around it; a hard STOP here
+          // makes the speed profile infeasible (the obstacle is close) and
+          // stalls the ego (e.g. cones in an S-curve). Skip the STOP; the nudge
+          // slowdown is already handled by the speed bounds decider.
+          if (obstacle->HasLateralDecision() &&
+              obstacle->LateralDecision().has_nudge()) {
+            AppendIgnoreDecision(mutable_obstacle);
+            continue;
+          }
           // stop for static obstacle
           ObjectDecisionType stop_decision;
           if (CreateStopDecision(*mutable_obstacle, &stop_decision,
