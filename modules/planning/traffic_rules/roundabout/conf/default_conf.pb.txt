@@ -2,7 +2,7 @@ enabled: true
 in_roundabout_speed: 8.33
 approach_distance: 20.0
 approach_speed: 2.5
-exit_distance: 40.0
+exit_distance: 15.0
 exit_speed: 2.5
 roundabout_lane_id: "Lane_1903"
 roundabout_lane_id: "Lane_1813"
