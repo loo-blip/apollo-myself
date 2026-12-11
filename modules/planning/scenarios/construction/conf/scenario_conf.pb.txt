@@ -1,0 +1,6 @@
+# Construction scenario trigger + reverse parameters.
+lookahead_distance: 50.0
+min_cone_count: 5
+min_lateral_span: 3.0
+reverse_trigger_distance: 5.0
+reverse_distance: 15.0

@@ -213,7 +213,8 @@ bool PathBoundsDeciderUtil::UpdatePathBoundaryBySLPolygon(
     const ReferenceLineInfo& reference_line_info,
     std::vector<SLPolygon>* const sl_polygon, const SLState& init_sl_state,
     PathBoundary* const path_boundary, std::string* const blocked_id,
-    double* const narrowest_width, const bool force_left_nudge) {
+    double* const narrowest_width, const bool force_left_nudge,
+    const bool force_right_nudge) {
   std::vector<double> center_l;
   double max_nudge_check_distance;
   if (reference_line_info.IsChangeLanePath() ||
@@ -231,6 +232,9 @@ bool PathBoundsDeciderUtil::UpdatePathBoundaryBySLPolygon(
   *narrowest_width =
       path_boundary->front().l_upper.l - path_boundary->front().l_lower.l;
   double mid_l = (path_boundary->front().l_upper.l + path_boundary->front().l_lower.l) / 2;
+  // 限定条件：第三车道最右侧（l≈-7.0 以右）的锥桶向左绕回第一车道，
+  // 其它锥桶向右绕进第三车道。
+  const double kRightBoundaryL = -7.0;
   size_t nudge_check_count =
       size_t(max_nudge_check_distance / FLAGS_path_bounds_decider_resolution);
   double last_max_nudge_l = center_l.front();
@@ -273,6 +277,15 @@ bool PathBoundsDeciderUtil::UpdatePathBoundaryBySLPolygon(
         if (force_left_nudge) {
           sl_polygon->at(j).SetNudgeInfo(SLPolygon::LEFT_NUDGE);
           AINFO << sl_polygon->at(j).id() << " force left nudge";
+        } else if (force_right_nudge) {
+          // 限定条件：第三车道最右侧的锥桶向左绕（回第一车道），其它向右绕。
+          if (obs_l <= kRightBoundaryL) {
+            sl_polygon->at(j).SetNudgeInfo(SLPolygon::LEFT_NUDGE);
+            AINFO << sl_polygon->at(j).id() << " rightmost left nudge";
+          } else {
+            sl_polygon->at(j).SetNudgeInfo(SLPolygon::RIGHT_NUDGE);
+            AINFO << sl_polygon->at(j).id() << " force right nudge";
+          }
         } else if (std::fabs(obs_l - mid_l) < 0.4 &&
             std::fabs(path_boundary_s - init_sl_state.first[0]) < 5.0) {
           if (init_sl_state.second[0] < obs_l) {
@@ -561,10 +574,12 @@ bool PathBoundsDeciderUtil::GetBoundaryFromStaticObstacles(
     const ReferenceLineInfo& reference_line_info,
     std::vector<SLPolygon>* const sl_polygons, const SLState& init_sl_state,
     PathBoundary* const path_boundary, std::string* const blocking_obstacle_id,
-    double* const narrowest_width, const bool force_left_nudge) {
+    double* const narrowest_width, const bool force_left_nudge,
+    const bool force_right_nudge) {
   UpdatePathBoundaryBySLPolygon(reference_line_info, sl_polygons, init_sl_state,
                                 path_boundary, blocking_obstacle_id,
-                                narrowest_width, force_left_nudge);
+                                narrowest_width, force_left_nudge,
+                                force_right_nudge);
   AddExtraPathBound(*sl_polygons, path_boundary, init_sl_state,
                     blocking_obstacle_id);
   return true;

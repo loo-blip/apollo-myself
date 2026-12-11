@@ -11,4 +11,16 @@ message LaneBorrowPathConfig {
   optional double lane_borrow_max_speed = 3 [default = 5.0];
   // Determine if the obstacle is long-term parking
   optional int64 long_term_blocking_obstacle_cycle_threshold =4 [default = 3];
+  // Force borrow: skip the blocking-obstacle checks and always borrow.
+  // Only the construction scenario sets this to true.
+  optional bool force_borrow = 5 [default = false];
+  // Number of neighbor lanes to extend the boundary by (1 = native behavior).
+  optional int32 borrow_lane_count = 6 [default = 1];
+  // Force obstacle nudge to the right inside this task.
+  optional bool force_right_nudge = 7 [default = false];
+  // Forbidden zone (like lane-change): distance ahead of the borrow-episode
+  // start before the boundary extends to the neighbor lane. Before this s the
+  // boundary stays in the self lane so the ego goes straight first. 0 = native
+  // behavior (extend immediately).
+  optional double borrow_prepare_length = 8 [default = 0.0];
 }

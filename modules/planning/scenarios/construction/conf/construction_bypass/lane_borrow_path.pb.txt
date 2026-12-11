@@ -1,0 +1,25 @@
+# Native lane borrow to the third lane (rightmost, free after the construction
+# zone), triggered conditionally by the stage when the ego reaches lane 2's
+# deepest point (l <= -3.0).
+# - force_borrow: OFF. The stage sets front_static_obstacle_id only when
+#   ego_l <= -3.0, so the native borrow triggers at the right point.
+# - borrow_lane_count: 2, extend the boundary two lanes right to reach the
+#   third lane (Lane_1711).
+# - force_right_nudge: ON, force every cone to be passed on its right so the
+#   borrow path is pushed to the rightmost lane.
+# - path_optimizer_config.lateral_derivative_bound_default: relaxed 2.0 -> 6.0
+#   so the QP can make the sharp lateral move without going primal-infeasible.
+is_allow_lane_borrowing: true
+lane_borrow_max_speed: 8.33
+long_term_blocking_obstacle_cycle_threshold: 1
+force_borrow: false
+borrow_lane_count: 2
+force_right_nudge: true
+path_optimizer_config {
+  l_weight: 1.0
+  dl_weight: 20.0
+  ddl_weight: 1000.0
+  dddl_weight: 50000.0
+  path_reference_l_weight: 100.0
+  lateral_derivative_bound_default: 6.0
+}

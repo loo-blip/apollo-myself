@@ -120,6 +120,10 @@ class LaneBorrowPath : public PathGeneration {
   std::vector<SidePassDirection> decided_side_pass_direction_;
   int use_self_lane_;
   std::string blocking_obstacle_id_;
+  // Forbidden zone (borrow_prepare_length > 0): fixed borrow start s decided
+  // once per borrow episode; the boundary stays in the self lane before it.
+  bool has_decided_borrow_start_ = false;
+  double borrow_start_s_ = 0.0;
 };
 
 /////////////////////////////////////////////////////////////////////////////

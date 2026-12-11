@@ -43,6 +43,10 @@ scenario {
     type: "ParkAndGoScenario"
 }
 scenario {
+    name: "CONSTRUCTION"
+    type: "ConstructionScenario"
+}
+scenario {
     name: "LANE_FOLLOW"
     type: "LaneFollowScenario"
 }
