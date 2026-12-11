@@ -1,0 +1,5 @@
+<library path="modules/planning/scenarios/construction/libconstruction_scenario.so">
+    <class type="apollo::planning::ConstructionScenario" base_class="apollo::planning::Scenario"></class>
+    <class type="apollo::planning::ConstructionReverseStage" base_class="apollo::planning::Stage"></class>
+    <class type="apollo::planning::ConstructionBypassStage" base_class="apollo::planning::Stage"></class>
+</library>

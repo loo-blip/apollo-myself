@@ -1,0 +1,2 @@
+# Reverse path long enough to back up reverse_distance (15m) plus margin.
+max_s_distance: 20.0

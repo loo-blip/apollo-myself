@@ -116,14 +116,15 @@ bool LaneBorrowPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
     path_bound.set_label(label);
 
     // path_bound.DebugString("after_neighbor_lane");
-    // 3. Fine-tune the boundary based on static obstacles
+    // 3. Fine-tune the boundary based on static obstacles.
     PathBound temp_path_bound = path_bound;
     std::vector<SLPolygon> obs_sl_polygons;
     PathBoundsDeciderUtil::GetSLPolygons(*reference_line_info_,
                                          &obs_sl_polygons, init_sl_state_);
     if (!PathBoundsDeciderUtil::GetBoundaryFromStaticObstacles(
             *reference_line_info_, &obs_sl_polygons, init_sl_state_,
-            &path_bound, &blocking_obstacle_id, &path_narrowest_width)) {
+            &path_bound, &blocking_obstacle_id, &path_narrowest_width, false,
+            config_.force_right_nudge())) {
       const std::string msg =
           "Failed to decide fine tune the boundaries after "
           "taking into consideration all static obstacles.";
@@ -254,6 +255,14 @@ bool LaneBorrowPath::GetBoundaryFromNeighborLane(
   double past_lane_left_width = adc_lane_width / 2.0;
   double past_lane_right_width = adc_lane_width / 2.0;
   int path_blocked_idx = -1;
+  // Forbidden zone: decide the borrow start s once (fixed) so the boundary
+  // stays in the self lane before it and only extends after it. This makes the
+  // ego go straight first, then borrow, instead of diving right from the start.
+  if (config_.borrow_prepare_length() > 0.0 && !has_decided_borrow_start_) {
+    borrow_start_s_ = init_sl_state_.first[0] + config_.borrow_prepare_length();
+    has_decided_borrow_start_ = true;
+    AINFO << "Borrow start s decided: " << borrow_start_s_;
+  }
   for (size_t i = 0; i < path_bound->size(); ++i) {
     double curr_s = (*path_bound)[i].s;
     // 1. Get the current lane width at current point.
@@ -315,15 +324,21 @@ bool LaneBorrowPath::GetBoundaryFromNeighborLane(
     double offset_to_map = 0.0;
     reference_line.GetOffsetToMap(curr_s, &offset_to_map);
 
+    const int borrow_count =
+        (config_.borrow_prepare_length() > 0.0 && curr_s < borrow_start_s_)
+            ? 0
+            : config_.borrow_lane_count();
+
     double curr_left_bound_lane =
-        curr_lane_left_width + (pass_direction == SidePassDirection::LEFT_BORROW
-                                    ? curr_neighbor_lane_width
-                                    : 0.0);
+        curr_lane_left_width +
+        (pass_direction == SidePassDirection::LEFT_BORROW
+             ? curr_neighbor_lane_width * borrow_count
+             : 0.0);
 
     double curr_right_bound_lane =
         -curr_lane_right_width -
         (pass_direction == SidePassDirection::RIGHT_BORROW
-             ? curr_neighbor_lane_width
+             ? curr_neighbor_lane_width * borrow_count
              : 0.0);
     double curr_left_bound = 0.0;
     double curr_right_bound = 0.0;
@@ -373,53 +388,66 @@ bool LaneBorrowPath::IsNecessaryToBorrowLane() {
     // If originally not borrowing neighbor lane:
     AINFO << "Blocking obstacle ID["
           << mutable_path_decider_status->front_static_obstacle_id() << "]";
-    // ADC requirements check for lane-borrowing:
-    if (!HasSingleReferenceLine(*frame_)) {
-      return false;
-    }
-    if (!IsWithinSidePassingSpeedADC(*frame_)) {
-      return false;
-    }
-
-    // Obstacle condition check for lane-borrowing:
-    if (!IsBlockingObstacleFarFromIntersection(*reference_line_info_)) {
-      return false;
-    }
-    if (!IsLongTermBlockingObstacle()) {
-      return false;
-    }
-    if (!IsBlockingObstacleWithinDestination(*reference_line_info_)) {
-      return false;
-    }
-    if (!IsSidePassableObstacle(*reference_line_info_)) {
-      return false;
-    }
-
-    // switch to lane-borrowing
-    if (decided_side_pass_direction_.empty()) {
-      // first time init decided_side_pass_direction
-      bool left_borrowable;
-      bool right_borrowable;
-      CheckLaneBorrow(*reference_line_info_, &left_borrowable,
-                      &right_borrowable);
-      if (!left_borrowable && !right_borrowable) {
-        mutable_path_decider_status->set_is_in_path_lane_borrow_scenario(false);
-        AINFO << "LEFT AND RIGHT LANE CAN NOT BORROW";
-        return false;
-      } else {
+    // Force borrow: only the construction scenario sets force_borrow = true.
+    // Skip all blocking-obstacle checks and always borrow right.
+    if (config_.force_borrow()) {
+      if (decided_side_pass_direction_.empty()) {
+        decided_side_pass_direction_.push_back(
+            SidePassDirection::RIGHT_BORROW);
         mutable_path_decider_status->set_is_in_path_lane_borrow_scenario(true);
-        if (left_borrowable) {
-          decided_side_pass_direction_.push_back(
-              SidePassDirection::LEFT_BORROW);
-        }
-        if (right_borrowable) {
-          decided_side_pass_direction_.push_back(
-              SidePassDirection::RIGHT_BORROW);
+        use_self_lane_ = 0;
+        has_decided_borrow_start_ = false;
+        AINFO << "Force borrow right (construction scenario).";
+      }
+    } else {
+      // ADC requirements check for lane-borrowing:
+      if (!HasSingleReferenceLine(*frame_)) {
+        return false;
+      }
+      if (!IsWithinSidePassingSpeedADC(*frame_)) {
+        return false;
+      }
+
+      // Obstacle condition check for lane-borrowing:
+      if (!IsBlockingObstacleFarFromIntersection(*reference_line_info_)) {
+        return false;
+      }
+      if (!IsLongTermBlockingObstacle()) {
+        return false;
+      }
+      if (!IsBlockingObstacleWithinDestination(*reference_line_info_)) {
+        return false;
+      }
+      if (!IsSidePassableObstacle(*reference_line_info_)) {
+        return false;
+      }
+
+      // switch to lane-borrowing
+      if (decided_side_pass_direction_.empty()) {
+        // first time init decided_side_pass_direction
+        bool left_borrowable;
+        bool right_borrowable;
+        CheckLaneBorrow(*reference_line_info_, &left_borrowable,
+                        &right_borrowable);
+        if (!left_borrowable && !right_borrowable) {
+          mutable_path_decider_status->set_is_in_path_lane_borrow_scenario(false);
+          AINFO << "LEFT AND RIGHT LANE CAN NOT BORROW";
+          return false;
+        } else {
+          mutable_path_decider_status->set_is_in_path_lane_borrow_scenario(true);
+          if (left_borrowable) {
+            decided_side_pass_direction_.push_back(
+                SidePassDirection::LEFT_BORROW);
+          }
+          if (right_borrowable) {
+            decided_side_pass_direction_.push_back(
+                SidePassDirection::RIGHT_BORROW);
+          }
         }
       }
+      use_self_lane_ = 0;
+      AINFO << "Switch from SELF-LANE path to LANE-BORROW path.";
     }
-    use_self_lane_ = 0;
-    AINFO << "Switch from SELF-LANE path to LANE-BORROW path.";
   }
   return mutable_path_decider_status->is_in_path_lane_borrow_scenario();
 }

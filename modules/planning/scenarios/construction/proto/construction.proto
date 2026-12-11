@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package apollo.planning;
+
+message ScenarioConstructionConfig {
+  // Trigger condition: dense cones ahead spanning multiple lanes.
+  optional double lookahead_distance = 1 [default = 50.0];
+  optional int32 min_cone_count = 2 [default = 5];
+  optional double min_lateral_span = 3 [default = 3.0];
+  // Reverse (judged only once at scenario entry).
+  optional double reverse_trigger_distance = 4 [default = 5.0];
+  optional double reverse_distance = 5 [default = 15.0];
+}
