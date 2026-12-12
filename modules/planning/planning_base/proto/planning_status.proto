@@ -85,6 +85,10 @@ message PathDeciderStatus {
   optional bool left_borrow = 4 [default = false];
   // If vehicle right borrow
   optional bool right_borrow = 5 [default = false];
+  // Latched once the ego has borrowed deep into the third lane and starts
+  // returning to lane 1 (construction scenario only). While true, the lane
+  // borrow nudge flips to LEFT for all cones.
+  optional bool construction_return_to_lane1 = 6 [default = false];
 }
 
 message PullOverStatus {

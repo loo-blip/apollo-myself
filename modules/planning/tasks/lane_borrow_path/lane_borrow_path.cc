@@ -121,10 +121,18 @@ bool LaneBorrowPath::DecidePathBounds(std::vector<PathBoundary>* boundary) {
     std::vector<SLPolygon> obs_sl_polygons;
     PathBoundsDeciderUtil::GetSLPolygons(*reference_line_info_,
                                          &obs_sl_polygons, init_sl_state_);
+    // 施工场景返回第一车道时（锁存标志置位），借道 nudge 全部改左绕。
+    // 用 config_.force_right_nudge() 做门控：只有施工配置开了该开关才会生效。
+    const bool force_left_nudge =
+        config_.force_right_nudge() &&
+        injector_->planning_context()
+            ->planning_status()
+            .path_decider()
+            .construction_return_to_lane1();
     if (!PathBoundsDeciderUtil::GetBoundaryFromStaticObstacles(
             *reference_line_info_, &obs_sl_polygons, init_sl_state_,
-            &path_bound, &blocking_obstacle_id, &path_narrowest_width, false,
-            config_.force_right_nudge())) {
+            &path_bound, &blocking_obstacle_id, &path_narrowest_width,
+            force_left_nudge, config_.force_right_nudge())) {
       const std::string msg =
           "Failed to decide fine tune the boundaries after "
           "taking into consideration all static obstacles.";

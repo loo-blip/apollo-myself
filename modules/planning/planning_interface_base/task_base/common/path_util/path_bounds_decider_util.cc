@@ -275,6 +275,7 @@ bool PathBoundsDeciderUtil::UpdatePathBoundaryBySLPolygon(
               << ", obs l: " << l_lower << ", " << l_upper;
         double obs_l = (l_lower + l_upper) / 2;
         if (force_left_nudge) {
+          // 返回第一车道：所有锥桶一律左绕。
           sl_polygon->at(j).SetNudgeInfo(SLPolygon::LEFT_NUDGE);
           AINFO << sl_polygon->at(j).id() << " force left nudge";
         } else if (force_right_nudge) {
