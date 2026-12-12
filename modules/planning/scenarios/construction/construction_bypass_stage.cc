@@ -34,6 +34,11 @@ constexpr double kConstructionSpeedLimit = 8.33;
 constexpr int kExitHysteresisFrames = 10;
 // 限定条件：主车走到第二车道最深处（l <= -3.24）才触发借道到第三车道。
 constexpr double kBorrowToLane3Threshold = -3.24;
+// 限定条件：主车已到第三车道深处（l <= -7.15，实测最深约 -7.19），开始返回第一车道，
+// 之后只把第一车道锥桶改左绕。锁存：置位后不随 ego_l 回升而复位。
+constexpr double kReturnToLane1Threshold = -7.15;
+// 退出条件：主车已回到第一车道（ego_l > -1.0）才允许切回 lanefollow，避免提前退出。
+constexpr double kReturnedToLane1Threshold = -1.0;
 }  // namespace
 
 StageResult ConstructionBypassStage::Process(
@@ -62,6 +67,12 @@ StageResult ConstructionBypassStage::Process(
                                   ->mutable_planning_status()
                                   ->mutable_path_decider();
 
+  // 主车已到第三车道深处 → 锁存「返回第一车道」状态，之后借道 nudge 全改左绕。
+  if (ego_l <= kReturnToLane1Threshold) {
+    path_decider_status->set_construction_return_to_lane1(true);
+    AINFO << "Construction return-to-lane1 latched: ego_l=" << ego_l;
+  }
+
   if (ego_l <= kBorrowToLane3Threshold) {
     const std::string blocking_cone_id =
         ConstructionScenario::FindNearestConeAhead(*frame);
@@ -77,12 +88,16 @@ StageResult ConstructionBypassStage::Process(
 
   StageResult result = LaneFollowStage::Process(planning_init_point, frame);
 
-  // Exit once the dense cones are gone (with hysteresis to resist cone
-  // flicker from perception).
+  // Exit once the dense cones are gone AND the ego has returned to lane 1
+  // (with hysteresis to resist cone flicker from perception). Requiring the
+  // ego to be back in lane 1 prevents switching to LANE_FOLLOW too early while
+  // the ego is still in lane 2/3.
   if (!ConstructionScenario::HasDenseConesAhead(
-          *frame, context->scenario_config)) {
+          *frame, context->scenario_config) &&
+      ego_l > kReturnedToLane1Threshold) {
     if (++no_cone_count_ >= kExitHysteresisFrames) {
       AINFO << "Construction zone passed, exiting scenario.";
+      path_decider_status->set_construction_return_to_lane1(false);
       return FinishScenario();
     }
   } else {
