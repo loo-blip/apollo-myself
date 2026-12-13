@@ -57,19 +57,6 @@ StageResult YieldSignStageIntersectionCruise::Process(
         planning_init_point.path_point().theta();
     scenario_context->cruise_heading_inited = true;
   }
-  if (scenario_context->cruise_start_time == 0.0) {
-    scenario_context->cruise_start_time = Clock::NowInSeconds();
-  }
-  const double wait_time =
-      Clock::NowInSeconds() - scenario_context->cruise_start_time;
-  double t_buffer = 2.0;
-  if (wait_time >= 10.0) {
-    t_buffer = 0.8;
-  } else if (wait_time >= 5.0) {
-    t_buffer = 1.2;
-  }
-  double t_cross = 2.0;  // 横穿耗时固定 2.0s
-
   static constexpr double kPi = 3.141592653589793;
   // 掉头在 CREEP 阶段已完成，进入 cruise 时车已转过 180°。若拿 cruise 起始航向
   // 当基准，heading_diff≈0 → turned_45_deg 恒 false → 软限速不解除、停下观察不触发。
@@ -82,31 +69,7 @@ StageResult YieldSignStageIntersectionCruise::Process(
   }
   const bool turned_45_deg = heading_diff >= kPi / 4.0;
 
-  bool should_wait = false;
   const double adc_s = reference_line_info.AdcSlBoundary().end_s();
-  for (const auto* obstacle :
-       reference_line_info.path_decision()->obstacles().Items()) {
-    if (obstacle == nullptr || obstacle->IsVirtual()) {
-      continue;
-    }
-    const auto type = obstacle->Perception().type();
-    if (type != apollo::perception::PerceptionObstacle::UNKNOWN &&
-        type != apollo::perception::PerceptionObstacle::UNKNOWN_UNMOVABLE) {
-      continue;
-    }
-    if (obstacle->IsStatic()) {
-      continue;
-    }
-    const double v_opp = obstacle->speed();
-    const double d_safe = v_opp * (t_cross + t_buffer);
-    const double obs_s = obstacle->PerceptionSLBoundary().start_s();
-    // 汇入阶段：只等"从后方追上来的对向车"(obs_s < adc_s)。它超过主车后(obs_s > adc_s)
-    // 就不等了，主车紧跟着它后面汇入。若用前后都查，会让主车等已超到前方的车、拉不开距离。
-    if (obs_s < adc_s && adc_s - obs_s <= d_safe) {
-      should_wait = true;
-      break;
-    }
-  }
 
   // 软限速：只在摆正前（掉头过弯中）加 3m/s；摆正后安全时解除软限速（加速插入）。
   if (traffic_sign_overlap != nullptr && !turned_45_deg) {
@@ -121,17 +84,9 @@ StageResult YieldSignStageIntersectionCruise::Process(
                                               false);
   }
 
-  if (turned_45_deg && should_wait) {
-    // 车已摆正且对向车在后方逼近：就地停下观察（不往前钻），等对向车过。
-    std::vector<std::string> wait_for_obstacles;
-    util::BuildStopDecision(
-        "yield_cruise_wait", adc_s, 0.5,
-        StopReasonCode::STOP_REASON_YIELD_SIGN, wait_for_obstacles,
-        "yield_cruise", frame, &reference_line_info);
-  }
-
-  // 汇入阶段：后车已超过(不在后方逼近)、且前方有刚超过的车 → 追它，紧跟汇入。
-  if (turned_45_deg && !should_wait) {
+  // 汇入阶段：掉头前（CREEP 阶段）已判断对向车并停下让行，这里掉头后不再
+  // 在对向车道里停车（否则挡住后方对向车被撞），直接紧跟前方刚超过的车汇入。
+  if (turned_45_deg) {
     static constexpr double kFollowDistance = 20.0;  // 前车 20m 内才追
     static constexpr double kFollowMargin = 0.5;     // 比前车略快，慢慢贴上去
     double min_gap = kFollowDistance + 1.0;
