@@ -43,3 +43,20 @@
 - 配置两条加载路径：任务 conf（speed_bounds_decider / piecewise_jerk_speed / lane_follow_path / path_decider）编译后落到 `share`；`planning.conf` 是 flagfile，运行时软链接指到 `profile`，改错地方白改。
 - 过弯 SL（绕行、贴线）和 ST（限速、掉速）分开看：SL 没可行路径，ST 再快也是 0。
 - 两个变体差别：da079 中间没锥桶，路径会切角漂向弯顶锥桶，是掉速的触发场景；da07a 中间有锥桶连续引导，能走完。
+
+---
+
+## 后续更新（2026-12-13）
+
+### 5. 挂 N：fast_stop 兜底停车 QP 无解 + 路径 QP 权重放松
+
+**现象**：S 弯仍挂 N。日志 `fallback speed optimizer failed` + `primal infeasible`。
+
+**根因**：
+- `fast_stop_trajectory_fallback.cc` 兜底停车 QP 的 jerk 上界写死 `0.0`（jerk ∈ [-4,0]，只能让减速更负、不能回正松减速），车在最大减速时停不下来 → 无解。主速度优化器用的是 `FLAGS_longitudinal_jerk_upper_bound`（=2.0，允许正 jerk），这里不一致。
+- 路径 QP 平滑权重（`dl/ddl/dddl_weight`）拉太高，S 弯路径太硬解不动。
+
+**修改**：
+- `fast_stop_trajectory_fallback.cc`：jerk 上界 `0.0 → FLAGS_longitudinal_jerk_upper_bound`（第 65~66 行）。
+- `lane_follow_path/conf/default_conf.pb.txt`：`dl_weight 30→10`、`ddl_weight 1500→300`、`dddl_weight 50000→5000`（放松平滑权重）。
+- `speed_bounds_decider/conf/default_conf.pb.txt`：`max_centric_acceleration_limit 3.0 → 1.5`（过弯限速再压低）。

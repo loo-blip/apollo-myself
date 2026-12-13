@@ -63,7 +63,7 @@ SpeedData FastStopTrajectoryFallback::GenerateFallbackSpeed(
       0.0, std::fmin(FLAGS_planning_upper_speed_limit, init_v));
   piecewise_jerk_problem.set_ddx_bounds(veh_param.max_deceleration(), 0.0);
   piecewise_jerk_problem.set_dddx_bound(FLAGS_longitudinal_jerk_lower_bound,
-                                        0.0);
+                                        FLAGS_longitudinal_jerk_upper_bound);
 
   // Solve the problem
   if (!piecewise_jerk_problem.Optimize()) {
