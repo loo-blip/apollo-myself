@@ -60,8 +60,17 @@ StageResult ConstructionBypassStage::Process(
 
   // 限定条件：主车走到第二车道最深处（l <= -3.24）才触发借道。
   const auto& front_rli = frame->reference_line_info().front();
-  const double ego_l = (front_rli.AdcSlBoundary().start_l() +
-                        front_rli.AdcSlBoundary().end_l()) / 2.0;
+  // 参考线在第三车道（ref_lane_index==2）时 l 方向与第一车道相反，取反后复用
+  // 第一车道的同一套阈值（位置点按对应的算）。
+  const bool ref_is_lane3 =
+      injector_->planning_context()
+          ->planning_status()
+          .path_decider()
+          .construction_ref_lane_index() == 2;
+  const double l_sign = ref_is_lane3 ? -1.0 : 1.0;
+  const double ego_l =
+      l_sign * (front_rli.AdcSlBoundary().start_l() +
+                front_rli.AdcSlBoundary().end_l()) / 2.0;
 
   auto* path_decider_status = injector_->planning_context()
                                   ->mutable_planning_status()

@@ -86,10 +86,13 @@ StageResult ConstructionReverseStage::Process(
 
   StageResult result = ExecuteTaskOnReferenceLine(planning_init_point, frame);
 
-  if (std::fabs(vehicle_state.linear_velocity()) < 0.05) {
-    ++stop_check_count_;
-  } else {
+  // 只有车真正倒起来过（速度曾 > 0.05），之后又停下，才允许结束；
+  // 否则车还没起步就被误判成「倒完停下」而提前切到 bypass。
+  if (std::fabs(vehicle_state.linear_velocity()) > 0.05) {
+    has_reversed_ = true;
     stop_check_count_ = 0;
+  } else if (has_reversed_) {
+    ++stop_check_count_;
   }
   if (stop_check_count_ > 5) {
     AINFO << "Construction reverse finished.";
@@ -99,9 +102,10 @@ StageResult ConstructionReverseStage::Process(
 }
 
 StageResult ConstructionReverseStage::FinishStage() {
-  next_stage_ = "CONSTRUCTION_BYPASS";
+  next_stage_ = "AFTER_REVERSE_BYPASS";
   stop_point_ = nullptr;
   stop_check_count_ = 0;
+  has_reversed_ = false;
   return StageResult(StageStatusType::FINISHED);
 }
 

@@ -1,6 +1,8 @@
 # Construction scenario trigger + reverse parameters.
+# 隔离条件（必须同时满足）：锥桶密集(min_cone_count) + 多车道(min_lateral_span) +
+# 每个车道都有锥桶(代码内按 l 分三车道判断，不靠车道 ID)。
 lookahead_distance: 50.0
 min_cone_count: 5
-min_lateral_span: 3.0
+min_lateral_span: 7.0
 reverse_trigger_distance: 5.0
 reverse_distance: 15.0

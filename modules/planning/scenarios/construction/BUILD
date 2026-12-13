@@ -15,11 +15,13 @@ filegroup(
 apollo_plugin(
     name = "libconstruction_scenario.so",
     srcs = [
+        "construction_after_reverse_bypass_stage.cc",
         "construction_bypass_stage.cc",
         "construction_reverse_stage.cc",
         "construction_scenario.cc",
     ],
     hdrs = [
+        "construction_after_reverse_bypass_stage.h",
         "construction_bypass_stage.h",
         "construction_reverse_stage.h",
         "construction_scenario.h",

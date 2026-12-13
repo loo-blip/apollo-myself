@@ -42,6 +42,7 @@ class ConstructionReverseStage : public Stage {
   StageResult FinishStage();
   std::shared_ptr<common::PathPoint> stop_point_ = nullptr;
   int stop_check_count_ = 0;
+  bool has_reversed_ = false;
 };
 
 CYBER_PLUGIN_MANAGER_REGISTER_PLUGIN(apollo::planning::ConstructionReverseStage,

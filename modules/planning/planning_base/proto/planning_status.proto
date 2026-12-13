@@ -89,6 +89,18 @@ message PathDeciderStatus {
   // returning to lane 1 (construction scenario only). While true, the lane
   // borrow nudge flips to LEFT for all cones.
   optional bool construction_return_to_lane1 = 6 [default = false];
+  // Latched once the reverse flow (CONSTRUCTION_REVERSE ->
+  // AFTER_REVERSE_BYPASS) has finished, so the scenario won't reverse again
+  // when it re-enters.
+  optional bool construction_reverse_done = 7 [default = false];
+  // Ego's front-edge s when AFTER_REVERSE_BYPASS exited; BYPASS delays its
+  // right borrow until the ego has moved forward from this point.
+  optional double construction_reverse_exit_s = 8 [default = 0.0];
+  // Reference line's lane index (0 = leftmost/first lane, 1 = middle/second
+  // lane, 2 = rightmost/third lane). Judged once at construction-scenario
+  // entry from the lane's left/right neighbor relations, so it does NOT depend
+  // on the lane ID (which changes across maps/systems). -1 = unknown/single lane.
+  optional int32 construction_ref_lane_index = 9 [default = -1];
 }
 
 message PullOverStatus {

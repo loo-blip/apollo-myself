@@ -1,0 +1,18 @@
+# 倒车后向左借两条道回到第一车道（Lane_1707）。
+# - force_borrow: ON，跳过阻塞障碍检查直接借道。
+# - force_left_borrow: ON，方向为向左（从第三车道跨回第一车道）。
+# - borrow_lane_count: 2，借两条。
+# - force_left_nudge: ON，锥桶全部向左 nudge（车从锥桶左侧过）。
+# - path_optimizer_config.lateral_derivative_bound_default: 6.0，急弯 QP 可解。
+force_borrow: true
+force_left_borrow: true
+borrow_lane_count: 2
+force_left_nudge: true
+path_optimizer_config {
+  l_weight: 1.0
+  dl_weight: 20.0
+  ddl_weight: 1000.0
+  dddl_weight: 50000.0
+  path_reference_l_weight: 100.0
+  lateral_derivative_bound_default: 6.0
+}
